@@ -347,3 +347,27 @@ test('a partner event links out to sign up instead of an RSVP, and shows its own
   const data = await (await get(env, '/assets/sessions.js')).text();
   assert.match(data, /"signupUrl":"https:\/\/hackdat\.co\/"/);
 });
+
+test('a session tagged rsvp-pending says "RSVPs pending" instead of an RSVP button, and a hidden hold stays off the site', async () => {
+  const env = setup();
+  const r = await saveSession(env, {
+    slug: 'startupnola-meetup', title: 'StartupNOLA meetup', description: 'A meetup.', status: 'scheduled', startsAt: '2027-01-12T17:30:00-06:00',
+    level: 'all', topics: ['work'], kind: 'talk', tags: ['rsvp-pending'], guides: [{ name: 'StartupNOLA' }],
+  });
+  assert.ok(r.ok, r.errors);
+  const html = await (await get(env, '/sessions/startupnola-meetup')).text();
+  searchBasics(html);
+  assert.match(html, /<span class="pending">RSVPs pending<\/span>/);
+  assert.match(html, /id="ics"/, 'still has Add to calendar');
+  assert.doesNotMatch(html, /id="main"/, 'no RSVP button');
+  assert.doesNotMatch(html, /id="guide"/, 'no "I could guide this"');
+
+  const hold = await saveSession(env, {
+    slug: 'hold-jan-12', title: 'Hold: private founder session', description: 'Not public.', status: 'scheduled', startsAt: '2027-01-12T15:00:00-06:00',
+    lengthMin: 240, level: 'all', topics: ['work'], tags: ['hold'], visible: false,
+  });
+  assert.ok(hold.ok, hold.errors);
+  assert.equal((await get(env, '/sessions/hold-jan-12')).status, 404);
+  const data = await (await get(env, '/assets/sessions.js')).text();
+  assert.doesNotMatch(data, /hold-jan-12/);
+});

@@ -48,6 +48,9 @@
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   const signupLink = (s, cls = 'go') =>
     `<a class="${cls} ext" href="${esc(s.signupUrl)}" target="_blank" rel="noopener" data-signup>Sign up<span class="sr"> at ${esc(host(s.signupUrl))}</span> <span aria-hidden="true">↗</span></a>`;
+  // A partner event whose RSVPs aren't open yet (tag "rsvp-pending"): a quiet note instead of a button.
+  const pending = (s) => (s.tags || []).includes('rsvp-pending');
+  const pendingNote = '<span class="pending">RSVPs pending</span>';
   const byTime = (a, b) => (a.startsAt > b.startsAt ? 1 : -1);
   const byWant = (a, b) => countFor(b) - countFor(a);
 
@@ -59,8 +62,8 @@
     if (sched) {
       const d = fmt(s.startsAt);
       lead = `<div class="cal" aria-hidden="true"><div class="m">${d.m}</div><div class="d">${d.d}</div></div>`;
-      when = `${d.w} · ${timeOf(s)}${n && !s.signupUrl ? ` · ${n} going` : ''}`;
-      btn = s.signupUrl ? signupLink(s)
+      when = `${d.w} · ${timeOf(s)}${n && !s.signupUrl && !pending(s) ? ` · ${n} going` : ''}`;
+      btn = pending(s) ? pendingNote : s.signupUrl ? signupLink(s)
         : `<button class="go" type="button" data-act="rsvp" aria-pressed="${mine}">${mine ? 'Going ✓' : 'RSVP'}</button>`;
     } else {
       when = wantLine(n);
@@ -85,5 +88,5 @@
     });
   }
 
-  Object.assign(window.AJ, { away, placeName, allDay, timeOf, host, signupLink, FACULTY, avatar, TOPICS, fmt, card, kindTag, wantLine, guideLine, byTime, byWant, wireButtons });
+  Object.assign(window.AJ, { away, placeName, allDay, timeOf, host, signupLink, pending, pendingNote, FACULTY, avatar, TOPICS, fmt, card, kindTag, wantLine, guideLine, byTime, byWant, wireButtons });
 })();

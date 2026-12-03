@@ -677,6 +677,10 @@ a.go.ext{display:inline-block;text-decoration:none;white-space:nowrap}
 .ev.away i{display:block;font:11px var(--f-mono);font-style:normal;color:var(--ink-soft);margin-top:2px}
 .ev.away:hover i{color:var(--btn-ink)}
 
+/* A partner event whose RSVPs aren't open yet (tag "rsvp-pending"): a quiet note where the RSVP button goes */
+.pending{display:inline-block;font-size:15px;font-weight:700;color:var(--ink-soft);padding:10px 4px;white-space:nowrap}
+.act .pending{white-space:normal;text-align:center;max-width:6.5em;line-height:1.25;padding:4px 0}
+
 /* Jan 29: the link to the parade schedule (a card in the day's square, and a note under the calendar) */
 .mday.mg-day{opacity:1}
 .ev.mg{background:var(--gold-soft);color:var(--ink)}.ev.mg b{color:var(--gold-ink)}
