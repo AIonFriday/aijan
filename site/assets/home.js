@@ -26,10 +26,10 @@
   });
 
   const day = (s) => { const d = fmt(s.startsAt); return { ...d, label: `${d.w}, ${d.m.charAt(0)}${d.m.slice(1).toLowerCase()} ${d.d}` }; };
-  const { signupLink, timeOf, away, placeName } = window.AJ;
+  const { signupLink, pending, pendingNote, timeOf, away, placeName } = window.AJ;
   // A partner event (like Hack Dat) takes sign-ups on its own site, so it gets a link out instead of RSVP.
-  const rsvp = (s) => { if (s.signupUrl) return signupLink(s); const on = me.going.has(s.slug); return `<button class="go" type="button" data-act="rsvp" aria-pressed="${on}">${on ? 'Going ✓' : 'RSVP'}</button>`; };
-  const going = (s) => (countFor(s) && !s.signupUrl ? ` · ${countFor(s)} going` : '');
+  const rsvp = (s) => { if (pending(s)) return pendingNote; if (s.signupUrl) return signupLink(s); const on = me.going.has(s.slug); return `<button class="go" type="button" data-act="rsvp" aria-pressed="${on}">${on ? 'Going ✓' : 'RSVP'}</button>`; };
+  const going = (s) => (countFor(s) && !s.signupUrl && !pending(s) ? ` · ${countFor(s)} going` : '');
   const at = (s) => (away(s) ? ` · At ${esc(placeName(s))}` : '');
 
   // The first session, big: right now that's the AI Friday kickoff.
@@ -71,7 +71,7 @@
     // The closing "Ready to come?" box: RSVP to the same next session, then the calendar.
     const end = $('#end-row');
     end.dataset.slug = f ? f.slug : '';
-    end.innerHTML = (f && f.signupUrl ? signupLink(f, 'btn-big') : f ? `<button class="btn-big" type="button" data-act="rsvp" aria-pressed="${me.going.has(f.slug)}">${me.going.has(f.slug) ? 'Going ✓' : `RSVP to ${esc(f.title.replace(/^AI Friday: /, ''))}`}</button>` : '') + '<a class="end-link" href="/sessions">See the calendar →</a>';
+    end.innerHTML = (f && pending(f) ? '' : f && f.signupUrl ? signupLink(f, 'btn-big') : f ? `<button class="btn-big" type="button" data-act="rsvp" aria-pressed="${me.going.has(f.slug)}">${me.going.has(f.slug) ? 'Going ✓' : `RSVP to ${esc(f.title.replace(/^AI Friday: /, ''))}`}</button>` : '') + '<a class="end-link" href="/sessions">See the calendar →</a>';
     $('#more').textContent = all > 5 ? `See all ${all} on the calendar →` : 'See the full calendar →';
     const ideas = S.filter((s) => s.status === 'proposed' && s.kind !== 'group').sort(byWant);
     const groups = S.filter((s) => s.status === 'proposed' && s.kind === 'group').sort(byWant);

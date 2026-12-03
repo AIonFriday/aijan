@@ -143,7 +143,7 @@ const SESSION_FIELDS = {
     }, ['name']),
     description: 'Who guides it (people or groups), each with an optional link. Give the whole list: it replaces the old one. Empty means it needs a guide.',
   },
-  tags: { type: 'array', items: { type: 'string' }, description: 'Free words. Add "ai-for" to an idea titled "AI for …" (like "AI for teachers") to show it as a button in the "AI for…" row on /sessions.' },
+  tags: { type: 'array', items: { type: 'string' }, description: 'Free words. Add "ai-for" to an idea titled "AI for …" (like "AI for teachers") to show it as a button in the "AI for…" row on /sessions. Add "rsvp-pending" to a partner event whose RSVPs aren\'t open yet: it shows "RSVPs pending" instead of an RSVP button. Add "hold" to a hidden session that only blocks off time so nothing else gets booked then.' },
   kind: { type: 'string', enum: ['talk', 'office-hours', 'hands-on', 'group'], description: 'Session type, shown as a tag: talk (Talks and demos: keynotes, panels, AI Friday), office-hours (drop in with questions), hands-on (make something with a Guide; the default), group (For your group: "AI for …" sessions, shown as buttons when not scheduled yet).' },
   officeHours: { type: 'boolean', description: 'Old flag for office hours; set kind to office-hours instead.' },
 };

@@ -147,13 +147,23 @@ export function clip(text, max = 160) {
   return cut.slice(0, cut.lastIndexOf(' ') > max * 0.6 ? cut.lastIndexOf(' ') : cut.length).replace(/[\s,.;:–—-]+$/, '') + '…';
 }
 
+// A session tagged "rsvp-pending" (a partner event whose RSVPs aren't open yet) shows a note instead of RSVP.
+export const RSVP_PENDING = 'RSVPs pending';
+export const rsvpPending = (s) => (s.tags || []).includes('rsvp-pending');
+
 // The whole page for one session. t: { session, head, header, footer, sheet } template strings.
 export function sessionPage(t, siteUrl, s, faculty = []) {
   const w = when(s);
   const location = s.location || DEFAULT_LOCATION;
   let tileHtml, statusLineHtml, buttonsHtml, summary;
   const host = s.signupUrl ? new URL(s.signupUrl).hostname.replace(/^www\./, '') : '';
-  if (w.scheduled && s.signupUrl) {
+  if (w.scheduled && rsvpPending(s)) {
+    // A partner event whose RSVPs aren't open yet: no RSVP button or count, just a note and the calendar file.
+    tileHtml = `<div class="tile" aria-hidden="true"><div class="m">${w.month}</div><div class="d">${w.dayNum}</div></div>`;
+    statusLineHtml = `${esc(w.text)}<span id="cnt"></span>`;
+    buttonsHtml = `<span class="pending">${RSVP_PENDING}</span><button class="small" type="button" id="ics">Add to calendar</button>`;
+    summary = `${w.text} at ${location}. Free. ${s.description}`;
+  } else if (w.scheduled && s.signupUrl) {
     // A partner event: run by someone else, sign-ups on their site. No RSVP or count here.
     tileHtml = `<div class="tile" aria-hidden="true"><div class="m">${w.month}</div><div class="d">${w.dayNum}</div></div>`;
     statusLineHtml = `${esc(w.text)}<span id="cnt"></span>`;
@@ -190,7 +200,7 @@ export function sessionPage(t, siteUrl, s, faculty = []) {
     // The usual place links to /where (address, parking, rooms); a guide's own place is plain text.
     locationHtml: location === DEFAULT_LOCATION ? `<a href="/where">${esc(location)}</a>` : esc(location),
     lengthMin: s.lengthMin,
-    sideHtml: s.signupUrl
+    sideHtml: s.signupUrl || rsvpPending(s)
       ? '<p>Bring a laptop if you have one.</p>'
       : `<p>Bring a laptop if you have one, and something real you want to get done.</p>
     <p>Know this stuff? <a href="#" id="guide">${s.guides.length ? 'I could help guide' : 'I could guide this'}</a></p>`,
