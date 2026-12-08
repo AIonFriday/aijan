@@ -79,6 +79,7 @@ const PAGES = {
   'share.html': { path: '/share', title: 'Share your session · AI January', description: 'For AI January faculty: pick your name and get share images and posts for your session, ready to copy.', noindex: true },
   'privacy.html': { path: '/privacy', title: 'Privacy · AI January', description: 'What AI January keeps when you use the site, who sees it, and how to have it deleted.' },
   'me.html': { path: '/me', title: 'My sessions · AI January', description: 'The free AI sessions you picked: the ones you’re going to, the ones you want, and the ones you offered to guide.', current: 'me', noindex: true },
+  'admin.html': { path: '/admin', title: 'Admin · AI January', description: 'For the AI January team: sessions, who signed up, faculty and the inbox.', noindex: true, noTrack: true },
   '404.html': { path: '/404', title: 'Not found · AI January', description: 'That page isn’t here.', noindex: true },
 };
 for (const file of readdirSync(join(root, 'site/pages'))) {
