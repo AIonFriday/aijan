@@ -174,8 +174,8 @@ INSERT OR IGNORE INTO sessions (id, slug, title, description, status, starts_at,
  ('put-ai-to-work-for-you','put-ai-to-work-for-you','Put AI to work for you: hand off the busywork','Everyone has tasks that have to get done but don''t really need your brain. In this hands-on session, we''ll pick one and break it down step by step, then hand it off to an AI agent using skills and routines: saved instructions the AI can follow on its own, even on a schedule. You''ll leave with a simple way to spot the work worth handing off, so you have more time for the work that matters. Bring a laptop and a task you''d love to stop doing. Curious beginners are welcome.','scheduled','2027-01-15T09:00:00-06:00',90,'all','["work"]','[{"name":"Matt Duhe","url":"https://www.linkedin.com/in/matthewduhe/"}]','hands-on');
 
 INSERT OR IGNORE INTO faculty (slug, name, is_group, role, bio, photo, links, projects, sort) VALUES
- ('matt-duhe','Matt Duhe',0,'Director, Account Management, Rep Data',
-  'Leads account management at Rep Data, the New Orleans market research technology company. LSU grad. He likes handing the tasks that don''t need his brain to AI agents, so he can spend his time on the work that matters.',
+ ('matt-duhe','Matt Duhe',0,'Founder/Consultant, Intellist Consulting',
+  'Matt Duhe is the founder of Intellist Consulting, where he helps local businesses make technology and AI part of how their teams work. He spent five years at Lucid through its acquisition, helping companies adopt its software. Now he makes AI part of his clients'' daily work, with results their teams feel day to day and the business sees on the bottom line. After a decade working with teams around the world, the Louisiana native now lives on the Northshore and is bringing that experience home to the businesses in his own backyard.',
   '/assets/faculty/matt-duhe.jpg',
   '[{"label":"LinkedIn","url":"https://www.linkedin.com/in/matthewduhe/"}]',
   '[]',46);
