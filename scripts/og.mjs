@@ -482,11 +482,11 @@ export function renderHome() {
   return cv.png();
 }
 
-// s: { title, scheduled, month ("JAN"), day ("8"), when ("Fri, Jan 8, 9 – 10:30 AM"), where }
+// s: { title, scheduled, month ("JAN"), day ("8"), when ("Fri, Jan 8, 9 – 10:30 AM"), where, paid }
 export function renderSession(s) {
   const cv = mapLayer().clone();
   mark(cv);
-  kickerLine(cv, 'Free AI session · New Orleans', 150);
+  kickerLine(cv, s.paid ? 'Partner event · New Orleans' : 'Free AI session · New Orleans', 150);
   titleBlock(cv, s.title, 172, 700, [84, 76, 68, 60, 54], 3);
 
   // Date tile, like .tile on the session page: purple when scheduled, green while it's still an idea.
@@ -504,7 +504,7 @@ export function renderSession(s) {
   const line = (font, size, str, y, col) => text(cv, font, Math.min(size, (size * room) / measure(font, size, str)), str, lx, y, col);
   if (s.scheduled) {
     line(fonts().bold, 34, s.when, ty + 44, C.ink);
-    line(fonts().body, 26, `${s.where} · Free`, ty + 86, C.inkSoft);
+    line(fonts().body, 26, `${s.where} · ${s.paid ? 'Tickets required' : 'Free'}`, ty + 86, C.inkSoft);
   } else {
     line(fonts().bold, 34, 'Not scheduled yet', ty + 44, C.green);
     line(fonts().body, 26, 'When five people say “I want this,” we pick a date.', ty + 86, C.inkSoft);
