@@ -31,7 +31,7 @@ Light theme only. Muted Mardi Gras colors on lavender paper. Never a dark backgr
 | `--gold` / `--gold-soft` | `#B08A2E` / `#F2E7C9` | Accents, focus rings, underlines |
 | `--gold-ink` | `#7A5E17` | Gold text on `--gold-soft` (the "Office hours" tag), dark enough to read |
 
-Session types are small tags in these colors: Talks and demos (purple), Office hours (gold), Hands-on (green), For your group (plain, with a line border). The calendar entries use the same soft colors.
+Session types are small tags in these colors: Talks and demos (purple), Office hours (gold), Hands-on (green), For your group (plain, with a line border), Social (plain, gold text and a gold border). The calendar entries use the same soft colors.
 
 ## Type
 

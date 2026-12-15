@@ -11,7 +11,12 @@ export const KINDS = {
   'office-hours': { name: 'Office hours', promise: 'Drop in with your questions. Come and go whenever you like.' },
   'hands-on': { name: 'Hands-on', promise: 'Make something real, with a Guide to help.' },
   group: { name: 'For your group', promise: 'Made for one kind of person, with examples from your world.' },
+  social: { name: 'Social', promise: 'A party or a meetup. Come to meet people, not to learn a tool.' },
 };
+// The kind column's CHECK (migrations/0005) only allows the first four types, and SQLite can't change a CHECK
+// without rebuilding the table under the taps that point at it. So a Social session is saved as kind "talk"
+// with a "social" tag, and read back as kind "social". saveSession and fromRow keep the two in step.
+const SOCIAL = 'social';
 export const STATUSES = ['proposed', 'scheduled', 'cancelled'];
 export const TIME_ZONE = 'America/Chicago';
 export const DEFAULT_LOCATION = 'The Nieux, 2040 St. Charles';
@@ -56,7 +61,7 @@ export function fromRow(r) {
     guides: guides(list(r.guides)),
     // Starting count that live taps add to. 0 for real sessions; the example sessions carry made-up numbers.
     count: r.seed_count || 0,
-    kind: r.kind in KINDS ? r.kind : 'hands-on',
+    kind: list(r.tags).includes(SOCIAL) ? SOCIAL : r.kind in KINDS ? r.kind : 'hands-on',
     officeHours: !!r.office_hours,
     // Example sessions stay out of search: noindex, not in the sitemap or llms.txt, no Event data.
     example: !!r.example,
@@ -117,6 +122,11 @@ export async function saveSession(env, input) {
   const errors = validate(merged);
   if (errors.length) return { ok: false, errors };
   if ('kind' in input) input = { ...input, officeHours: input.kind === 'office-hours' };
+  if ('kind' in input || 'tags' in input) {
+    const tags = new Set(merged.tags || []);
+    if (merged.kind === SOCIAL) tags.add(SOCIAL); else tags.delete(SOCIAL);
+    input = { ...input, tags: [...tags], ...(merged.kind === SOCIAL ? { kind: 'talk' } : {}) };
+  }
   const keys = Object.keys(COLUMNS).filter((k) => k in input);
   if (before) {
     if (keys.length) {

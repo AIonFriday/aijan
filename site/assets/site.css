@@ -136,6 +136,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(42px,10vw,80px);
 .kind.k-office-hours{background:var(--gold-soft);color:var(--gold-ink)}
 .kind.k-hands-on{background:var(--green-soft);color:var(--green)}
 .kind.k-group{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.kind.k-social{background:var(--paper);color:var(--gold-ink);box-shadow:inset 0 0 0 1px var(--gold)}
 .sp-kind{margin:0 0 6px;color:var(--ink-soft);font-size:15px}
 .sp-kind .kind{font-size:12px;padding:4px 10px}
 .when2{font:12px var(--f-mono);color:var(--ink-soft)}
@@ -394,6 +395,7 @@ textarea{min-height:76px;resize:vertical}
 .ev.k-office-hours{background:var(--gold-soft)}.ev.k-office-hours b{color:var(--gold-ink)}
 .ev.k-hands-on{background:var(--green-soft)}.ev.k-hands-on b{color:var(--green)}
 .ev.k-group{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.ev.k-social{background:var(--paper);box-shadow:inset 0 0 0 1px var(--gold)}.ev.k-social b{color:var(--gold-ink)}
 .ev:hover{background:var(--purple);color:var(--btn-ink)}
 .ev:hover b{color:var(--btn-ink)}
 .month-dots .mdow{text-align:center;padding:0}

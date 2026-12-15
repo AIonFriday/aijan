@@ -24,7 +24,7 @@ The data model for D1 (`aijan-db`).
 | `guides` | text (JSON list) | Who guides it, each `{"name": "Hello Gravel Krewe", "url": "https://hellogravel.com"}`. `url` is optional (a website or LinkedIn) and links the name on the session page. A plain name string still works. Empty means it needs a guide |
 | `office_hours` | 0/1 | Back end only, never shown as a category |
 | `seed_count` | integer | Starting count that live taps add to. 0 for real sessions |
-| `kind` | text | Session type: `talk` (Talks and demos), `office-hours`, `hands-on` (default), `group` (For your group; ideas show as buttons on /sessions). Added in 0005 |
+| `kind` | text | Session type: `talk` (Talks and demos), `office-hours`, `hands-on` (default), `group` (For your group; ideas show as buttons on /sessions). Added in 0005. A Social session is stored as `talk` plus a `social` tag (the CHECK can't change without a table rebuild); `fromRow` reads it back as `social`. |
 | `example` | 0/1 | 1 = mockup session: noindexed, left out of the sitemap, llms.txt and Event data |
 | `created_at`, `updated_at` | text | |
 
