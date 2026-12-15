@@ -44,7 +44,7 @@ Always run `npm run build && npm run check && npm test` before you finish.
 - An idea needs **5** "I want this" to get scheduled. Show it as a count ("3 want it", "2 more and we schedule it"), not dots or progress bars.
 - Suggesting an idea never creates a session. Organizers review first.
 - Email first, never "sign in": a tap from someone new asks only for their email and counts right away. Google and Apple are one-tap shortcuts, and the emailed link brings people back to My sessions. Built on Better Auth. See `docs/auth.md`.
-- Sessions are grouped by topic (My job, Home and family, Making things, Just curious) and level. Each also has a type (`kind`: Talks and demos, Office hours, Hands-on, For your group), shown as a small tag so people know what they'd walk into; types are labels, not a way to browse. AI Friday is a session name, not a type.
+- Sessions are grouped by topic (My job, Home and family, Making things, Just curious) and level. Each also has a type (`kind`: Talks and demos, Office hours, Hands-on, For your group, Social), shown as a small tag so people know what they'd walk into; types are labels, not a way to browse. AI Friday is a session name, not a type.
 - Session URLs are `/sessions/<slug>`. Slugs never change once shared.
 - All times are New Orleans time (`America/Chicago`). Store `startsAt` with an offset.
 - Mobile first. Check every change at 390px wide and at desktop width.

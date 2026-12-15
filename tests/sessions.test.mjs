@@ -371,3 +371,39 @@ test('a session tagged rsvp-pending says "RSVPs pending" instead of an RSVP butt
   const data = await (await get(env, '/assets/sessions.js')).text();
   assert.doesNotMatch(data, /hold-jan-12/);
 });
+
+test('a session tagged paid says "Tickets required" instead of "Free", and its Event is not free', async () => {
+  const env = setup();
+  const r = await saveSession(env, {
+    slug: 'fall-fest', title: 'Fall Fest', description: 'A party. Tickets are $300 per couple.', status: 'scheduled', startsAt: '2027-01-08T19:00:00-06:00',
+    lengthMin: 270, level: 'all', topics: ['curious'], kind: 'talk', tags: ['paid'], signupUrl: 'https://example.org', guides: [{ name: 'Some Team', url: 'https://example.org' }],
+  });
+  assert.ok(r.ok, r.errors);
+  const html = await (await get(env, '/sessions/fall-fest')).text();
+  searchBasics(html);
+  assert.match(html, /<dt>Cost<\/dt><dd>Tickets required<\/dd>/);
+  assert.match(html, /<meta name="description" content="[^"]*Tickets required\. /, 'the summary says tickets, not free');
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, j]) => JSON.parse(j));
+  const event = ld.flatMap((b) => b['@graph'] || [b]).find((x) => x['@type'] === 'Event');
+  assert.equal(event.isAccessibleForFree, false);
+  assert.equal(event.offers.price, undefined);
+});
+
+test('a Social session is saved as a talk with a "social" tag, and reads back as Social', async () => {
+  const env = setup();
+  const base = { slug: 'party', title: 'Party', description: 'A party.', status: 'scheduled', startsAt: '2027-01-08T19:00:00-06:00', level: 'all', topics: ['curious'], guides: [] };
+  let r = await saveSession(env, { ...base, kind: 'social', tags: ['paid'] });
+  assert.ok(r.ok, r.errors);
+  assert.equal(r.session.kind, 'social');
+  const row = await env.DB.prepare("SELECT kind, tags FROM sessions WHERE slug = 'party'").first();
+  assert.equal(row.kind, 'talk');
+  assert.deepEqual(JSON.parse(row.tags).sort(), ['paid', 'social']);
+  r = await saveSession(env, { slug: 'party', tags: ['paid', 'fundraiser'] });
+  assert.equal(r.session.kind, 'social', 'changing tags keeps it Social');
+  const html = await (await get(env, '/sessions/party')).text();
+  assert.match(html, /<span class="kind k-social">Social<\/span> A party or a meetup/);
+  r = await saveSession(env, { slug: 'party', kind: 'talk' });
+  assert.equal(r.session.kind, 'talk');
+  assert.ok(!r.session.tags.includes('social'));
+  assert.ok(r.session.tags.includes('paid'));
+});

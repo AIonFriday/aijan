@@ -26,9 +26,10 @@ RSVPs only go on scheduled sessions and wants only on ideas, the same rule as th
 
 To add an "AI for…" group to vote on, add an idea titled "AI for …" (like "AI for musicians") with `kind` set to `group`. It shows as a button in the "AI for…" row on /sessions instead of a full card. Keep that row short.
 
-Two other tags change how a session works:
+Three other tags change how a session works:
 
 - `rsvp-pending`: a partner event whose RSVPs aren't open yet (like the StartupNOLA meetup). It shows "RSVPs pending" where the RSVP button goes, with no count.
+- `paid`: a partner event that sells its own tickets (like Team Fleur de Que's Fall Fest party). The page, its search summary and its share image say "Tickets required" instead of "Free". Put the price in the description.
 - `hold`: a hidden session that only blocks off time so nothing else gets booked then (like the private founder session before that meetup). Add it, then `hide_session` it. It never shows on the site, but `list_sessions` lists it, so check there before picking a time.
 
 ## Faculty

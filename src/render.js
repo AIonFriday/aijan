@@ -78,7 +78,7 @@ export function when(s) {
 // past every cache.
 export function shareFacts(s) {
   const w = when(s);
-  return { title: s.title, scheduled: w.scheduled, when: w.text, where: s.location || DEFAULT_LOCATION, ...(w.scheduled ? { month: w.month, day: w.dayNum } : {}) };
+  return { title: s.title, scheduled: w.scheduled, when: w.text, where: s.location || DEFAULT_LOCATION, paid: paid(s), ...(w.scheduled ? { month: w.month, day: w.dayNum } : {}) };
 }
 export function shareVersion(s) {
   let h = 0x811c9dc5;
@@ -100,12 +100,15 @@ function sessionEvent(s, siteUrl, location) {
     endDate: iso(w.end),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    isAccessibleForFree: true,
+    isAccessibleForFree: !paid(s),
     location: location === DEFAULT_LOCATION ? PLACE : { '@type': 'Place', name: location, address: location },
     // A partner event is run by its guides, and takes sign-ups on its own site.
     organizer: s.signupUrl && s.guides.length ? s.guides.map((g) => ({ '@type': 'Organization', name: g.name, ...(g.url ? { url: g.url } : {}) })) : PRESENTERS,
     ...(s.guides.length ? { performer: s.guides.map((g) => ({ '@type': 'Person', name: g.name, ...(g.url ? { url: g.url } : {}) })) } : {}),
-    offers: { ...FREE, url: s.signupUrl || `${siteUrl}/sessions/${s.slug}` },
+    // A paid partner event leaves the price out: its guides set it, and the description says it.
+    offers: paid(s)
+      ? { '@type': 'Offer', availability: 'https://schema.org/InStock', url: s.signupUrl || `${siteUrl}/sessions/${s.slug}` }
+      : { ...FREE, url: s.signupUrl || `${siteUrl}/sessions/${s.slug}` },
     // No superEvent link to the home page's EventSeries: Google reads a bare {"@id"} as a second Event with no
     // name, date or place and flags the whole page as invalid.
   };
@@ -151,29 +154,35 @@ export function clip(text, max = 160) {
 export const RSVP_PENDING = 'RSVPs pending';
 export const rsvpPending = (s) => (s.tags || []).includes('rsvp-pending');
 
+// A session tagged "paid" (a partner event that sells its own tickets, like a fundraiser party at The Nieux)
+// says "Tickets required" where every other session says "Free". Its description gives the price.
+export const PAID = 'Tickets required';
+export const paid = (s) => (s.tags || []).includes('paid');
+
 // The whole page for one session. t: { session, head, header, footer, sheet } template strings.
 export function sessionPage(t, siteUrl, s, faculty = []) {
   const w = when(s);
   const location = s.location || DEFAULT_LOCATION;
   let tileHtml, statusLineHtml, buttonsHtml, summary;
+  const cost = paid(s) ? PAID : 'Free';
   const host = s.signupUrl ? new URL(s.signupUrl).hostname.replace(/^www\./, '') : '';
   if (w.scheduled && rsvpPending(s)) {
     // A partner event whose RSVPs aren't open yet: no RSVP button or count, just a note and the calendar file.
     tileHtml = `<div class="tile" aria-hidden="true"><div class="m">${w.month}</div><div class="d">${w.dayNum}</div></div>`;
     statusLineHtml = `${esc(w.text)}<span id="cnt"></span>`;
     buttonsHtml = `<span class="pending">${RSVP_PENDING}</span><button class="small" type="button" id="ics">Add to calendar</button>`;
-    summary = `${w.text} at ${location}. Free. ${s.description}`;
+    summary = `${w.text} at ${location}. ${cost}. ${s.description}`;
   } else if (w.scheduled && s.signupUrl) {
     // A partner event: run by someone else, sign-ups on their site. No RSVP or count here.
     tileHtml = `<div class="tile" aria-hidden="true"><div class="m">${w.month}</div><div class="d">${w.dayNum}</div></div>`;
     statusLineHtml = `${esc(w.text)}<span id="cnt"></span>`;
     buttonsHtml = `<a class="go ext" href="${esc(s.signupUrl)}" target="_blank" rel="noopener" id="signup">Sign up at ${esc(host)} <span aria-hidden="true">↗</span></a><button class="small" type="button" id="ics">Add to calendar</button>`;
-    summary = `${w.text} at ${location}. Free. ${s.description}`;
+    summary = `${w.text} at ${location}. ${cost}. ${s.description}`;
   } else if (w.scheduled) {
     tileHtml = `<div class="tile" aria-hidden="true"><div class="m">${w.month}</div><div class="d">${w.dayNum}</div></div>`;
     statusLineHtml = `${esc(w.text)}<span id="cnt">${s.count ? ` · ${s.count} going` : ''}</span>`;
     buttonsHtml = '<button class="go" type="button" id="main" aria-pressed="false">RSVP</button><button class="small" type="button" id="ics">Add to calendar</button>';
-    summary = `${w.text} at ${location}. Free. ${s.description}`;
+    summary = `${w.text} at ${location}. ${cost}. ${s.description}`;
   } else {
     // No big count tile on an idea, and no count at all until someone wants it.
     tileHtml = '';
@@ -184,7 +193,7 @@ export function sessionPage(t, siteUrl, s, faculty = []) {
   return fill(t.session, {
     head: head(t, siteUrl, {
       path: `/sessions/${s.slug}`, title: sessionTitle(s, w), ogTitle: s.title, description: clip(summary), ogType: w.scheduled ? 'event' : 'website',
-      ogImage: `/og/sessions/${s.slug}.png?v=${shareVersion(s)}`, ogImageAlt: `${s.title}. ${w.scheduled ? w.text : 'Not scheduled yet'}. A free AI session in New Orleans.`,
+      ogImage: `/og/sessions/${s.slug}.png?v=${shareVersion(s)}`, ogImageAlt: `${s.title}. ${w.scheduled ? w.text : 'Not scheduled yet'}. ${paid(s) ? 'A partner event in New Orleans.' : 'A free AI session in New Orleans.'}`,
       noindex: s.example,
       jsonLdHtml: w.scheduled && !s.example ? graph(sessionEvent(s, siteUrl, location)) : '',
     }),
@@ -200,7 +209,10 @@ export function sessionPage(t, siteUrl, s, faculty = []) {
     // The usual place links to /where (address, parking, rooms); a guide's own place is plain text.
     locationHtml: location === DEFAULT_LOCATION ? `<a href="/where">${esc(location)}</a>` : esc(location),
     lengthMin: s.lengthMin,
-    sideHtml: s.signupUrl || rsvpPending(s)
+    cost,
+    // A paid partner event is usually a party, not a class: no laptop note.
+    sideHtml: paid(s) ? ''
+      : s.signupUrl || rsvpPending(s)
       ? '<p>Bring a laptop if you have one.</p>'
       : `<p>Bring a laptop if you have one, and something real you want to get done.</p>
     <p>Know this stuff? <a href="#" id="guide">${s.guides.length ? 'I could help guide' : 'I could guide this'}</a></p>`,
