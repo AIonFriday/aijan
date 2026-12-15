@@ -62,7 +62,7 @@ export async function makeAuth(env, request, mail = {}) {
         sendMagicLink: ({ email, url }) =>
           mail.tapNote
             ? sendTapNote(env, { ...mail.tapNote, to: email, url, oneTime: true, origin, local: isLocal(origin) })
-            : sendSignInLink(env, { to: email, url, local: isLocal(origin) }),
+            : sendSignInLink(env, { to: email, url, local: isLocal(origin), admin: isAdminLink(url) }),
       }),
       emailFirst(),
     ],
@@ -95,6 +95,10 @@ function emailFirst() {
   };
 }
 
+// A link asked for on /admin (its callbackURL) gets the admin wording in the email.
+const isAdminLink = (url) => {
+  try { return /^\/admin(\b|$)/.test(new URL(url).searchParams.get('callbackURL') || ''); } catch { return false; }
+};
 const isLocal = (origin) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
 // Apple wants a client secret that is a short JWT signed with the .p8 key from the Apple Developer account.

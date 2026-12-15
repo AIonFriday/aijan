@@ -1,10 +1,31 @@
-# Admin MCP
+# Admin
 
-Organizers update the site by asking Claude (or any MCP client) to use the admin tools at `https://joinaijanuary.com/mcp`. Each admin has their own key. Changes show on the site right away, because sessions and faculty live in D1.
+There are two ways in: the **admin pages** at `/admin`, for anyone on the team in a browser, and the **admin MCP** at `/mcp`, for Claude and Beignet. Both run the same tools, so the rules are the same.
+
+## The admin pages
+
+`https://joinaijanuary.com/admin` (code: `site/pages/admin.html`, `site/assets/admin.js`, `src/admin.js`; tests: `tests/admin.test.mjs`).
+
+- **Sessions:** every session and idea, hidden and cancelled ones too, with how many RSVPed or want it. Open one to see who (name, email, when), copy their emails, download a CSV door list, add or remove someone, hide or show it, and edit any field but the link. "New session" adds one.
+- **Inbox:** ideas people suggested, offers to guide from /guide, and group requests from /krewe, with who sent them. Read only.
+- **Faculty:** everyone on the faculty pages. Edit a role, bio, links, featured and order, or hide someone. Names, photos and projects stay with Beignet or the MCP (names must match session guides, and photos need the person's OK).
+- **Team:** who can use the page. Add someone by email or remove them.
+
+**Who gets in.** One level only (Andrew, Dec 8 2026): everyone on the team can see and change everything, emails included, and add or remove other people. Nobody can remove themselves. The list is the `admins` table (`migrations/0008_admins.sql`); everyone who had an MCP key when it ran starts on it.
+
+They get in with the site's own accounts (`docs/auth.md`): type the email on /admin and open the link we send, or use Google or Apple with the same email. Only a **proven** email counts. Typing an email on the site makes an unproven account (email first), so typing someone else's email never gets anyone in. Adding someone sends nothing: tell them to go to /admin.
+
+**How it works.** The page talks to `POST /api/admin` with `{ action, … }`: `me`, `tool` (one of the MCP tools in `PAGE_TOOLS`, run with `runTool` from `src/mcp.js`, so every change is logged with the person's email and `via: "web"`), `inbox`, `team`, `team_add`, `team_remove`. The Worker's same-site and JSON checks run first. The page loads no analytics (`noTrack` in `scripts/build.mjs`), since it shows emails, and is `noindex`.
+
+To try it locally with made-up people: `npm run preview`, then open `http://localhost:8787/admin`.
+
+## Admin MCP
+
+Organizers can also update the site by asking Claude (or any MCP client) to use the admin tools at `https://joinaijanuary.com/mcp`. Each admin has their own key. Changes show on the site right away, because sessions and faculty live in D1.
 
 The code is `src/mcp.js`, the keys table is `migrations/0003_admin_keys.sql`, and the tests are `tests/mcp.test.mjs`.
 
-## Tools
+### Tools
 
 | Tool | What it does |
 | --- | --- |

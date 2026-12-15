@@ -6,7 +6,18 @@ import { TIME_ZONE as TZ, DEFAULT_LOCATION } from './sessions.js';
 const LINK_NOTE = 'The button works once, for 24 hours.';
 
 // The link to My sessions, asked for on /me (or from an older bookmark).
-export function sendSignInLink(env, { to, url, local }) {
+export function sendSignInLink(env, { to, url, local, admin }) {
+  // A link asked for on /admin opens the admin pages instead (src/admin.js).
+  if (admin) {
+    return send(env, {
+      to,
+      local,
+      subject: 'Your AI January admin link',
+      lines: ['Tap the button to open the AI January admin pages.'],
+      button: { label: 'Open the admin pages', url },
+      small: `${LINK_NOTE} If you didn’t ask for this, you can ignore this email.`,
+    });
+  }
   return send(env, {
     to,
     local,

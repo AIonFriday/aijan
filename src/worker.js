@@ -11,6 +11,7 @@
 //   POST /api/guide-offers           the offer-to-guide form on /guide
 //   POST /api/krewes                 bring-your-krewe request
 //   POST /api/slack/events           Slack events: Beignet answers @mentions in the admin channel. See src/slack-bot.js.
+//   POST /api/admin                  the admin pages at /admin, for people on the team. See src/admin.js.
 //   POST /mcp                        the admin MCP (one key per admin). See src/mcp.js and docs/admin.md.
 // Data lives in D1 (aijan-db). See docs/architecture.md and docs/schema.md.
 
@@ -34,6 +35,7 @@ import * as api from './api.js';
 import { sendTapNote, sendCancelNote } from './email.js';
 import { postTap } from './slack.js';
 import { handleMcp } from './mcp.js';
+import { handleAdmin } from './admin.js';
 import { handleSlackEvents, SlackBotBase } from './slack-bot.js';
 
 useFiles({
@@ -123,6 +125,8 @@ export default {
       if (origin && origin !== url.origin) return api.err(403, 'Wrong origin');
       if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) return api.err(415, 'Send JSON');
       const body = await request.json().catch(() => ({}));
+      // The admin pages. Only people on the team whose email is proven get past 'me' (src/admin.js).
+      if (path === '/api/admin') return handleAdmin(env, user, body, adminDeps(env, url.origin));
       // Tells the organizers in Slack. Never holds up or breaks the tap itself.
       const tellOrganizers = (tap, person, result) =>
         later(ctx, api.session(env, tap.slug).then((session) => postTap(env, { tap, person, result, session, origin: url.origin })));
