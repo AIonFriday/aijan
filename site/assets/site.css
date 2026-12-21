@@ -213,10 +213,6 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(42px,10vw,80px);
 .tips span{font-size:15px;color:var(--ink-soft)}
 
 /* sessions that need a guide */
-.need-list{list-style:none;padding:0;margin:10px 0 26px;display:grid;gap:8px}
-.need-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.need-list .t{font-weight:700}
-.need-list .m{font:12px var(--f-mono);color:var(--ink-soft)}
 .pill{border:1.5px solid var(--purple);color:var(--purple);background:transparent;border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
 .pill[aria-pressed="true"]{background:var(--purple);color:var(--btn-ink)}
 
@@ -293,8 +289,6 @@ textarea{min-height:76px;resize:vertical}
 .page-bar{max-width:46rem;margin:0 auto}
 .page-bar.wide{max-width:72rem}
 .nav a[aria-current]{background:var(--purple-soft)}
-.need-list a.t{color:var(--ink);text-decoration:none;display:block}
-.need-list a.t:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 
 /* my sessions (/me) */
 .mine{padding:28px 0 64px}
@@ -694,3 +688,4 @@ a.go.ext{display:inline-block;text-decoration:none;white-space:nowrap}
 @media (min-width:760px){
   .share-pick{grid-template-columns:1fr 1fr}
 }
+a.go{text-decoration:none}

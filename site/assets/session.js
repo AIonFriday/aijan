@@ -23,13 +23,10 @@
       main.textContent = on ? 'You want this ✓' : 'I want this';
       $('#cnt').textContent = n >= NEEDED ? ' · enough people, scheduling soon' : n ? ` · ${wantText(n)}` : '';
     }
-    const g = $('#guide');
-    if (g && me.guide.has(s.slug)) g.outerHTML = '<b>Thanks. An organizer will reach out about guiding.</b>';
   }
 
   if (main) main.addEventListener('click', () => act({ type: kind, slug: s.slug, on: !mine() }));
   $('#signup')?.addEventListener('click', () => track('partner_signup', { slug: s.slug }));
-  $('#guide')?.addEventListener('click', (e) => { e.preventDefault(); act({ type: 'guide', slug: s.slug, on: true }); });
   document.addEventListener('aj:change', paint);
 
   $('#share').addEventListener('click', () => {
