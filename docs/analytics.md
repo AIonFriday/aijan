@@ -20,7 +20,6 @@ Taps count once the server saved them, not when the button was pressed.
 | `offer_to_guide` | "I could guide this" on one session | `slug`, `via` |
 | `suggest_idea` | An idea sent from /sessions | `via` |
 | `guide_form` | The Teach form (/guide) sent | `via` |
-| `group_request` | The Bring a group form (/krewe) sent | `via` |
 | `undo` | Someone un-RSVPs or takes back a want | `type`, `slug` |
 | `email_sheet_open` | The "what's your email?" sheet opens for someone new | `for` (the tap type) |
 | `email_sheet_cancel` | They close it without giving an email | `for` |

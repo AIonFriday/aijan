@@ -37,14 +37,6 @@ export function tapMessage({ tap, person, result, session, origin }) {
         labeled('Guiding as', field(tap.guideAs)),
         `From ${from}`,
       );
-    case 'krewe':
-      return lines(
-        '*New Bring a group request*',
-        labeled('Group', field(tap.groupName)),
-        labeled('Size', field(tap.size)),
-        labeled('Wants to learn', field(tap.what)),
-        `From ${from}`,
-      );
     case 'guide':
       return lines(`*Offer to guide* ${sessionLink(session, origin)}`, labeled('Guiding as', field(tap.guideAs)), `From ${from}`);
     case 'rsvp':

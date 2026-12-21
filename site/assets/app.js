@@ -22,7 +22,7 @@
     try { window.umami?.track(name, data); } catch {}
     try { window.gtag?.('event', name, data); } catch {}
   }
-  const TAP_EVENTS = { rsvp: 'rsvp', want: 'want', guide: 'offer_to_guide', suggest: 'suggest_idea', guideOffer: 'guide_form', krewe: 'group_request' };
+  const TAP_EVENTS = { rsvp: 'rsvp', want: 'want', guide: 'offer_to_guide', suggest: 'suggest_idea', guideOffer: 'guide_form' };
   // A tap the server saved. `via` says how we knew who it was: known (already in on this device),
   // email (just typed it in the sheet) or sso (back from Google or Apple).
   function trackTap(tap, via) {
@@ -61,7 +61,7 @@
   // ---------- taps ----------
   // A tap is a plain object so it can wait in localStorage during a trip to Google or Apple.
   //   { type: 'rsvp' | 'want' | 'guide', slug, on }  { type: 'suggest', text }
-  //   { type: 'guideOffer', topics, what, guideAs }  { type: 'krewe', groupName, what, size }
+  //   { type: 'guideOffer', topics, what, guideAs }
   const PENDING = 'aj-pending';
   const savePending = (tap) => { try { localStorage.setItem(PENDING, JSON.stringify({ tap, at: Date.now() })); } catch {} };
   function takePending() {
@@ -108,7 +108,7 @@
       saved(tap, r, false);
       return r;
     }
-    const routes = { suggest: '/api/suggestions', guideOffer: '/api/guide-offers', krewe: '/api/krewes' };
+    const routes = { suggest: '/api/suggestions', guideOffer: '/api/guide-offers' };
     return call(routes[tap.type], tap);
   }
 

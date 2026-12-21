@@ -4,7 +4,7 @@ Free, practical AI learning in New Orleans, **January 8–28, 2027**. Three week
 
 Presented by [The Nieux Society](https://www.nieuxsociety.com/) and [AI Friday](https://aifri.day/).
 
-This repo is the website: a list of sessions people can RSVP to, ideas people can say "I want this" to, a page for offering to guide a session, and a page for bringing your own group (your "krewe").
+This repo is the website: a list of sessions people can RSVP to, ideas people can say "I want this" to, and a page for offering to guide a session.
 
 > **Status:** working mockup. The sessions in the database are examples for now. See [docs/roadmap.md](docs/roadmap.md).
 
@@ -14,7 +14,6 @@ This repo is the website: a list of sessions people can RSVP to, ideas people ca
 - **Ideas** don't have a date yet. People tap "I want this". Once five people want one and a guide signs up, an organizer schedules it.
 - **Anyone can suggest an idea.** Organizers review every suggestion before it shows up.
 - **Guides** sit next to people and help. No slides, no presentation. A guide can be a person or a group ("Guided by the AI Friday crew"). Organizers approve guides.
-- **Bring your krewe:** a team, congregation, class or block asks for its own session, and we match it with a guide.
 
 ## Run it locally
 
@@ -34,7 +33,7 @@ Deploys happen only through GitHub: merging to `main` publishes the site through
 
 ```
 migrations/             D1 tables, including sessions (examples for now)
-site/pages/             home, guide, krewe and 404 pages
+site/pages/             home, guide, sessions and other pages
 site/templates/         the page template used for every session
 site/partials/          shared <head>, header, footer and sign-in sheet
 site/assets/            CSS, JavaScript, logos, map data

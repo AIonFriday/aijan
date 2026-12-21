@@ -1,12 +1,11 @@
 // The taps people make, saved in D1: RSVP, "I want this", "I could guide this", suggestions,
-// guide offers, and krewe requests. Every write belongs to a person: signed in on this device, or found by the
+// and guide offers. Every write belongs to a person: signed in on this device, or found by the
 // email they typed (POST /api/start in worker.js).
 // Sessions are in D1 (src/sessions.js). attendance.session_id holds the session's id, which is its slug.
 
 import { getSession } from './sessions.js';
 
 const KINDS = { rsvp: 'scheduled', want: 'proposed', guide: null }; // kind -> status it needs (null = any)
-const SIZES = ['5-10', '10-20', '20-40', '40+'];
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const err = (status, error) => json({ error }, status);
@@ -74,25 +73,13 @@ export async function offerToGuide(env, user, body) {
   return json({ ok: true });
 }
 
-// POST /api/krewes  { groupName, what, size }
-export async function kreweRequest(env, user, body) {
-  const groupName = text(body.groupName, 120);
-  const what = text(body.what, 1000);
-  if (!groupName || !what) return err(400, 'Add your group’s name and what you want to learn.');
-  const size = SIZES.includes(body.size) ? body.size : null;
-  await env.DB.prepare('INSERT INTO krewe_requests (id, group_name, what, size, user_id) VALUES (?, ?, ?, ?, ?)')
-    .bind(id(), groupName, what, size, user.id).run();
-  return json({ ok: true });
-}
-
 // One tap from the browser, as app.js describes it: { type: 'rsvp' | 'want' | 'guide', slug, guideAs }
-// or { type: 'suggest' | 'guideOffer' | 'krewe', ...form fields }. Only ever adds; undoing needs the person in.
-export const TAP_TYPES = ['rsvp', 'want', 'guide', 'suggest', 'guideOffer', 'krewe'];
+// or { type: 'suggest' | 'guideOffer', ...form fields }. Only ever adds; undoing needs the person in.
+export const TAP_TYPES = ['rsvp', 'want', 'guide', 'suggest', 'guideOffer'];
 export function run(env, user, tap) {
   if (tap.type in KINDS) return toggle(env, user, String(tap.slug || ''), tap.type, { on: true, guideAs: tap.guideAs });
   if (tap.type === 'suggest') return suggest(env, user, tap);
   if (tap.type === 'guideOffer') return offerToGuide(env, user, tap);
-  if (tap.type === 'krewe') return kreweRequest(env, user, tap);
   return err(400, 'Unknown tap.');
 }
 

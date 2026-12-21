@@ -26,11 +26,6 @@ test('a guide offer leaves out what was left blank', () => {
   assert.doesNotMatch(text, /Level|Good times|Guiding as|undefined|null/);
 });
 
-test('a Bring a group request shows the group, size and goal', () => {
-  const text = message({ type: 'krewe', groupName: 'St. Anna Choir', what: 'Learn the basics', size: '10-20' });
-  for (const part of ['St. Anna Choir', 'Learn the basics', '10-20', 'dana@example.com']) assert.ok(text.includes(part), part);
-});
-
 test('an offer to guide one session links to it', () => {
   const text = message({ type: 'guide', slug: session.slug, guideAs: 'Tulane AI Club' }, { added: true }, session);
   assert.ok(text.includes(`<${origin}/sessions/ai-for-email|AI for your email>`));

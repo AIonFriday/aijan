@@ -27,7 +27,7 @@ Light theme only. Muted Mardi Gras colors on lavender paper. Never a dark backgr
 | `--ink-soft` | `#5E5469` | Secondary text |
 | `--line` | `#DCD4E2` | Borders, dividers |
 | `--purple` / `--purple-soft` | `#6A4C8C` / `#E6DEEF` | Main actions, scheduled sessions, guides |
-| `--green` / `--green-soft` | `#4E7A5A` / `#DDEADF` | "I want this", krewes |
+| `--green` / `--green-soft` | `#4E7A5A` / `#DDEADF` | "I want this" |
 | `--gold` / `--gold-soft` | `#B08A2E` / `#F2E7C9` | Accents, focus rings, underlines |
 | `--gold-ink` | `#7A5E17` | Gold text on `--gold-soft` (the "Office hours" tag), dark enough to read |
 

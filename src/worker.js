@@ -9,7 +9,6 @@
 //   POST /api/sessions/:slug/guide   "I could guide this"
 //   POST /api/suggestions            suggest an idea (goes to review)
 //   POST /api/guide-offers           the offer-to-guide form on /guide
-//   POST /api/krewes                 bring-your-krewe request
 //   POST /api/slack/events           Slack events: Beignet answers @mentions in the admin channel. See src/slack-bot.js.
 //   POST /mcp                        the admin MCP (one key per admin). See src/mcp.js and docs/admin.md.
 // Data lives in D1 (aijan-db). See docs/architecture.md and docs/schema.md.
@@ -180,7 +179,6 @@ export default {
       }
       if (path === '/api/suggestions') return tellAfter({ ...body, type: 'suggest' }, await api.suggest(env, user, body));
       if (path === '/api/guide-offers') return tellAfter({ ...body, type: 'guideOffer' }, await api.offerToGuide(env, user, body));
-      if (path === '/api/krewes') return tellAfter({ ...body, type: 'krewe' }, await api.kreweRequest(env, user, body));
       return api.err(404, 'Not found');
     } catch (e) {
       console.error(e);
