@@ -67,7 +67,7 @@ The offer-to-guide form on `/guide`, not tied to one session. Offers for one ses
 
 ## krewe_requests
 
-`id`, `group_name`, `what`, `size` (`5-10`, `10-20`, `20-40`, `40+`), `user_id`, `status` (`new`, `matched`, `scheduled`), `session_id` (once scheduled), `created_at`. A matched krewe becomes a normal session, with `visible` off when it's private.
+`id`, `group_name`, `what`, `size` (`5-10`, `10-20`, `20-40`, `40+`), `user_id`, `status` (`new`, `matched`, `scheduled`), `session_id` (once scheduled), `created_at`. A matched krewe becomes a normal session, with `visible` off when it's private. The Bring a group form that filled this table was taken off the site in Dec 2026 (one request came in); the table and its rows stay.
 
 ## faculty and faculty_members
 

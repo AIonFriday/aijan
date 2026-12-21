@@ -4,7 +4,7 @@ When someone uses a form or taps a button on the site, the organizers get a mess
 
 | What happened | What's posted |
 | --- | --- |
-| Session idea, offer to guide (form or one session), Bring a group request | A full message with the details and who sent it |
+| Session idea, offer to guide (form or one session) | A full message with the details and who sent it |
 | RSVP | One line with the running count |
 | "I want this" | One line with the running count, marked "Ready to schedule" when an idea reaches 5 |
 | Undoing a tap, or tapping something again | Nothing |

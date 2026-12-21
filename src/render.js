@@ -8,7 +8,7 @@ import { LEVELS, KINDS, TIME_ZONE, DEFAULT_LOCATION } from './sessions.js';
 import { facultyFor, allSessionsFor, sessionsFor, initials, tint } from './faculty.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const RAW = { head: 1, header: 1, footer: 1, sheet: 1, navSessions: 1, navGuide: 1, navKrewe: 1, navMe: 1, barWide: 1 };
+const RAW = { head: 1, header: 1, footer: 1, sheet: 1, navSessions: 1, navGuide: 1, navMe: 1, barWide: 1 };
 export const fill = (tpl, vars) =>
   tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`Template value {{${k}}} is missing`);
@@ -54,7 +54,7 @@ export const head = (t, siteUrl, o) =>
 const here = ' aria-current="page"';
 // The Sessions page is wider than the rest (calendar plus the vote box), so its header widens to match.
 export const header = (t, current) =>
-  fill(t.header, { barWide: current === 'sessions' ? ' wide' : '', navSessions: current === 'sessions' ? here : '', navGuide: current === 'guide' ? here : '', navKrewe: current === 'krewe' ? here : '', navMe: current === 'me' ? here : '' });
+  fill(t.header, { barWide: current === 'sessions' ? ' wide' : '', navSessions: current === 'sessions' ? here : '', navGuide: current === 'guide' ? here : '', navMe: current === 'me' ? here : '' });
 
 // ---------- one session ----------
 const part = (d, o) => d.toLocaleString('en-US', { timeZone: TIME_ZONE, ...o });

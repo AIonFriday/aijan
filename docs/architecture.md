@@ -17,7 +17,7 @@ site/templates/session.html ─────────────────�
 - Everything else is plain files from `dist/` through the `ASSETS` binding. Unknown paths get `dist/404.html`.
 - Worker code runs for `/api/*` and the session routes above (`run_worker_first`). See the routes below.
 - Sign-in is Better Auth with Google, Apple, and an emailed link, stored in D1 (`aijan-db`). See [auth.md](auth.md).
-- RSVP, "I want this", "I could guide this", suggestions, guide offers, and krewe requests are saved in D1. The counts people see are a session's `seed_count` plus saved taps.
+- RSVP, "I want this", "I could guide this", suggestions and guide offers are saved in D1. The counts people see are a session's `seed_count` plus saved taps.
 - `better-auth` is the one runtime dependency. Wrangler bundles it into the Worker. Browser code stays plain JavaScript with no libraries.
 
 ## Next
@@ -27,7 +27,7 @@ The plan follows the AI Friday stack: Cloudflare Workers, D1, R2, Resend, Umami.
 | Piece | Name | Job |
 | --- | --- | --- |
 | Worker | `aijan-web` | Pages and `/api/*` |
-| D1 | `aijan-db` | Users, sessions, attendance, suggestions, krewe requests |
+| D1 | `aijan-db` | Users, sessions, attendance, suggestions, guide offers |
 | R2 | `aijan-assets` | Generated share images, uploads later |
 | Resend | | Sign-in links and every email about a specific session |
 | Slack | | Tells organizers about form submissions and taps. See [slack.md](slack.md) |
@@ -46,7 +46,6 @@ API routes (built ones first):
 | `POST /api/sessions/:slug/guide` | Offer to guide one session (needs approval). Built |
 | `POST /api/suggestions` | Suggest an idea (goes to review). Built |
 | `POST /api/guide-offers` | The offer-to-guide form on `/guide`. Built |
-| `POST /api/krewes` | Bring-your-krewe request. Built |
 | `POST /mcp` | The admin MCP: sessions and the people in them, one key per admin. See [admin.md](admin.md). Built |
 | `GET /api/sessions` | Visible sessions with counts. Planned, once sessions move to D1 |
 

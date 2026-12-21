@@ -71,7 +71,6 @@ const PAGES = {
   'sessions.html': { path: '/sessions', title: 'Sessions · AI January', description: 'Every free AI session in New Orleans this January, on a calendar or by topic. Vote for the ideas you want next.', current: 'sessions' },
   'guide.html': { path: '/guide', title: 'Guide a session · AI January', description: 'Guide a free AI session in New Orleans this January. No slides, just show what you do and help people try it.', current: 'guide' },
   'faculty.html': { path: '/faculty', title: 'Faculty · AI January', description: 'Meet the New Orleanians leading free AI sessions at AI January: what they’ll teach, where to find them, and what they’re working on.' },
-  'krewe.html': { path: '/krewe', title: 'Bring your krewe · AI January', description: 'Bring your team, congregation, class, or block to a free AI session this January. We’ll match you with a guide.', current: 'krewe' },
   'where.html': { path: '/where', title: 'Where it is · AI January', description: 'Most AI January sessions are at The Nieux, 2040 St. Charles Ave, in the Eiffel Tower building. Address, parking, streetcar, and the rooms.', current: 'where' },
   'brand.html': { path: '/brand', title: 'Logos and brand · AI January', ogTitle: 'AI January logos and brand', description: 'Logos, colors, fonts, share images, and a short description of AI January, free to use when you write about us or put us on a flyer.' },
   'why.html': { path: '/why', title: 'Why AI January', ogTitle: 'Why AI January', description: 'We want more people in New Orleans using AI tools and building with them. Here’s how that turned into three weeks of free sessions.' },
@@ -114,7 +113,6 @@ writeFileSync(join(dist, 'llms.txt'), `# AI January
 - The month starts with AI Friday: the kickoff, Friday Jan 8, 2027, 9 AM.
 - Anyone can suggest a session. Once five people want it and a guide signs up, it goes on the calendar.
 - Volunteers who lead sessions are called guides. No slides: they open a laptop, show what they do, and help people try it.
-- Groups (an office, congregation, class, or block) can ask for their own session.
 - All times are New Orleans time (Central).
 - Contact: january@aifri.day
 
@@ -124,7 +122,6 @@ ${pageLine('index.html', 'Home')}
 ${pageLine('sessions.html', 'Sessions')}
 ${pageLine('where.html', 'Where it is')}
 ${pageLine('guide.html', 'Guide a session')}
-${pageLine('krewe.html', 'Bring a group')}
 ${pageLine('how.html', 'How we built AI January with AI')}
 ${pageLine('why.html', 'Why AI January')}
 ${SESSIONS_MARK}
@@ -136,6 +133,9 @@ ${pageLine('privacy.html', 'Privacy')}
 // IndexNow reads this file at the site root to confirm we own the domain. The key is public by design.
 const INDEXNOW_KEY = '5549035db5f241c1b11c0c47c3a7f890';
 writeFileSync(join(dist, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+// Old pages that are gone, sent somewhere useful (Workers static assets read this file).
+// /krewe was "Bring a group", removed Dec 2026.
+writeFileSync(join(dist, '_redirects'), '/krewe /sessions 301\n');
 
 // ---------- 5. the brand kit zip ----------
 // One download with every logo file, the usage guide and the README. A plain zip written by hand (deflate from
