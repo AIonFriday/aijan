@@ -1,0 +1,46 @@
+<!-- The admin pages for the AI January team: sessions and who signed up, the inbox, faculty, and the team.
+     Built into dist/admin.html, served at /admin. No analytics on this page (noTrack in scripts/build.mjs): it shows emails.
+     Everything inside comes from POST /api/admin (src/admin.js), drawn by /assets/admin.js. -->
+{{head}}
+{{header}}
+<main class="wrap"><div class="adm">
+  <div class="adm-top">
+    <div>
+      <span class="kicker">Team only</span>
+      <h1 class="as-h2" id="adm-h">Admin</h1>
+    </div>
+    <p class="adm-who" id="adm-who" hidden></p>
+  </div>
+
+  <div id="adm-out" hidden>
+    <p class="lede" id="adm-why">This page is for the AI January team. Type your email and we’ll send you a link.</p>
+    <form class="mine-form" id="adm-form" novalidate data-email-only>
+      <label for="adm-email">Your email</label>
+      <input type="email" id="adm-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <span class="err" id="adm-email-err" hidden>That doesn’t look like an email address.</span>
+      <button class="go" type="submit">Email me the link</button>
+    </form>
+    <p class="sheet-or" data-or hidden><span>or</span></p>
+    <div class="mine-sso">
+      <button class="sso" type="button" data-sso="google" hidden>Continue with Google</button>
+      <button class="sso" type="button" data-sso="apple" hidden>Continue with Apple</button>
+    </div>
+    <p class="lede" id="adm-sent" hidden tabindex="-1">Check your email. We sent a link to <b id="adm-sent-to"></b>. It works once, for 24 hours.</p>
+  </div>
+
+  <div id="adm-in" hidden>
+    <nav class="adm-tabs" aria-label="Admin sections">
+      <a href="#sessions" data-tab="sessions">Sessions</a>
+      <a href="#inbox" data-tab="inbox">Inbox</a>
+      <a href="#faculty" data-tab="faculty">Faculty</a>
+      <a href="#team" data-tab="team">Team</a>
+    </nav>
+    <div id="adm-view" tabindex="-1"></div>
+  </div>
+  <p class="lede" id="adm-wait">Loading…</p>
+</div></main>
+{{footer}}
+{{sheet}}
+<script src="/assets/admin.js"></script>
+</body>
+</html>

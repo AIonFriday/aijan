@@ -36,7 +36,13 @@ export const FREE = { '@type': 'Offer', price: 0, priceCurrency: 'USD', availabi
 // t: { head, header, footer, sheet } template strings from site/partials/.
 export const footer = (tpl) => tpl.replace('{{brandLink}}', '<li><a href="/brand">Brand and logos</a></li>');
 
-export const head = (t, siteUrl, o) =>
+// noTrack drops the analytics scripts (Umami, its session recorder, Google Analytics), for pages that show private data like /admin.
+const TRACKERS = /<script[^>]*umami[^>]*><\/script>\n|<script>window\.dataLayer[\s\S]*?<\/script>\n/g;
+export const head = (t, siteUrl, o) => {
+  const out = headHtml(t, siteUrl, o);
+  return o.noTrack ? out.replace(TRACKERS, '') : out;
+};
+const headHtml = (t, siteUrl, o) =>
   fill(t.head, {
     // Personal pages, the 404 and example sessions stay out of search results.
     robotsHtml: o.noindex ? '<meta name="robots" content="noindex">' : '',
