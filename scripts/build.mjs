@@ -69,7 +69,7 @@ const header = (current) => headerFor(t, current);
 const PAGES = {
   'index.html': { path: '/', title: 'AI January · Free AI sessions in New Orleans', ogTitle: 'You’re invited to learn AI.', description: 'Three weeks of free AI workshops, office hours, and conversations in New Orleans, Jan 8–28, 2027. Beginners welcome.' },
   'sessions.html': { path: '/sessions', title: 'Sessions · AI January', description: 'Every free AI session in New Orleans this January, on a calendar or by topic. Vote for the ideas you want next.', current: 'sessions' },
-  'guide.html': { path: '/guide', title: 'Guide a session · AI January', description: 'Guide a free AI session in New Orleans this January. No slides, just show what you do and help people try it.', current: 'guide' },
+  'guide.html': { path: '/guide', title: 'Guide a session · AI January', description: 'Lead a free AI session in New Orleans this January. No slides, just show what you do. Email Andrew to set one up.', current: 'guide' },
   'faculty.html': { path: '/faculty', title: 'Faculty · AI January', description: 'Meet the New Orleanians leading free AI sessions at AI January: what they’ll teach, where to find them, and what they’re working on.' },
   'where.html': { path: '/where', title: 'Where it is · AI January', description: 'Most AI January sessions are at The Nieux, 2040 St. Charles Ave, in the Eiffel Tower building. Address, parking, streetcar, and the rooms.', current: 'where' },
   'brand.html': { path: '/brand', title: 'Logos and brand · AI January', ogTitle: 'AI January logos and brand', description: 'Logos, colors, fonts, share images, and a short description of AI January, free to use when you write about us or put us on a flyer.' },

@@ -214,8 +214,7 @@ export function sessionPage(t, siteUrl, s, faculty = []) {
     sideHtml: paid(s) ? ''
       : s.signupUrl || rsvpPending(s)
       ? '<p>Bring a laptop if you have one.</p>'
-      : `<p>Bring a laptop if you have one, and something real you want to get done.</p>
-    <p>Know this stuff? <a href="#" id="guide">${s.guides.length ? 'I could help guide' : 'I could guide this'}</a></p>`,
+      : '<p>Bring a laptop if you have one, and something real you want to get done.</p>',
     descriptionHtml: linkify(s.description),
     when: w.text,
     level: LEVELS[s.level],
