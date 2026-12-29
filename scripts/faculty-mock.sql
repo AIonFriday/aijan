@@ -179,3 +179,7 @@ INSERT OR IGNORE INTO faculty (slug, name, is_group, role, bio, photo, links, pr
   '/assets/faculty/matt-duhe.jpg',
   '[{"label":"LinkedIn","url":"https://www.linkedin.com/in/matthewduhe/"}]',
   '[]',46);
+
+-- Matt Duhe's second session: context engineering, Wed Jan 20 10:30am.
+INSERT OR IGNORE INTO sessions (id, slug, title, description, status, starts_at, length_min, level, topics, guides, kind) VALUES
+ ('drop-the-prompt-were-context-engineering-now','drop-the-prompt-were-context-engineering-now','Drop the prompt...we''re Context Engineering now','Most people are still focused on "prompt engineering": finding the perfect words to type. The future of working with AI is the context you give it: the background, examples, files and instructions it can see before you ask for anything. In this session, we''ll look at what context is, how to choose what your AI model or agent really needs, and how to set it up so you can reuse it. With good context, the exact prompt matters less, and the results get easier and more reliable. Bring a laptop and a task where AI keeps missing the mark. Curious beginners are welcome.','scheduled','2027-01-20T10:30:00-06:00',90,'all','["work"]','[{"name":"Matt Duhe","url":"https://www.linkedin.com/in/matthewduhe/"}]','hands-on');
