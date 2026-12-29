@@ -1,6 +1,6 @@
 <!-- Home page. Built into dist/index.html by scripts/build.mjs. {{...}} values are filled in by the build. -->
 {{head}}
-<div class="hero">
+<div class="hero hero-picks">
   <header class="bar wrap">
     <a class="mark" href="/" aria-label="AI January home"><picture><source media="(min-width:720px)" srcset="/assets/brand/ai-january-master-mark-purple.svg"><img class="mark-crown" src="/assets/brand/ai-january-compact-mark-purple.svg" alt="" width="60" height="28"></picture><span class="mark-name">AI January</span></a>
     <nav class="nav" aria-label="Pages"><a href="/sessions">Learn</a><a href="/me" id="acct" hidden><span class="long">My sessions</span><span class="short">Mine</span></a></nav>
@@ -14,21 +14,16 @@
     <p class="dateline">Jan 8–28, 2027<span class="dot" aria-hidden="true"></span>New Orleans</p>
     <h1 id="hl">You’re invited to learn AI.</h1>
     <p class="sub">Three weeks of free workshops, office hours, and conversations. Beginners welcome.</p>
-    <div class="ask" role="group" aria-labelledby="askq">
-      <p id="askq">What do you want to use AI for?</p>
-      <div class="ask-opts" id="ask"></div>
+    <div class="picks" id="come" role="region" aria-labelledby="ch">
+      <h2 class="picks-h" id="ch">A few to try <span>A different mix each time you visit</span></h2>
+      <div id="popular"></div>
+      <p class="picks-more"><a href="/sessions" id="all-link">See every session →</a></p>
     </div>
+    <p class="browse">Or browse by topic: <span id="topics"></span></p>
   </section>
 </div>
 
-<main><div class="wrap"><div class="col">
- <section class="sessions" id="come" aria-labelledby="ch">
-  <span class="kicker">On the calendar</span>
-  <h2 class="as-h3 big3" id="ch">A few to try</h2>
-  <p class="gnote">A different mix each time you visit. Most are at The Nieux on St. Charles. RSVP and we’ll email you before it starts.</p>
-  <div id="popular"></div>
- </section>
-</div></div>
+<main>
 <div class="wide">
  <section class="ways" id="ways" aria-labelledby="wh">
   <span class="kicker" style="color:var(--green)" id="ways-k">Five ways to come</span>

@@ -1,5 +1,5 @@
 /* AI January site styles. Tokens first; light theme only (no dark mode, by design). See docs/design.md. */
-/* Home page order: map hero (with the "what do you want to use AI for?" tiles), "A few to try" (a rotating mix),
+/* Home page order: map hero (headline, "A few to try" with a rotating mix, topic links),
    "Pick how you like to learn" (one card per session type), "Made by New Orleans" (counts), the faculty photo grid, FAQ, presented by.
    One email sheet and one toast serve every button; a tap from someone new asks for an email, then counts. */
 
@@ -670,3 +670,17 @@ a.go.ext{display:inline-block;text-decoration:none;white-space:nowrap}
 .yb a:hover .fac-n{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .yb .fac-n{font-weight:700;font-size:14px;line-height:1.25}
 @media(prefers-reduced-motion:reduce){.yb .av{transition:none}}
+/* The home hero leads with sessions: a short headline, then "A few to try" on a card over the map, then topic links.
+   Shorter than other heroes so the first session shows on a phone's first screen. */
+.hero-picks{min-height:0}
+.hero-picks .words{margin-top:max(130px,17svh);padding-bottom:28px;max-width:40rem}
+.hero-picks .sub{margin-bottom:0}
+.picks{margin-top:18px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1.5px solid var(--purple);border-radius:18px;padding:12px 16px 4px}
+.picks-h{font:800 20px var(--f-display);margin:2px 0 4px;letter-spacing:normal;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.picks-h span{font:400 14px var(--f-body);color:var(--ink-soft)}
+.picks .list{border-top:0}
+.picks .list li:last-child{border-bottom:0}
+.picks-more{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.picks-more a,.browse a{font-weight:700;color:var(--purple);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.browse{margin:14px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.9}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.hero-picks .words{margin-top:clamp(28px,5vh,56px)}}

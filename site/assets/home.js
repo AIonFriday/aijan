@@ -1,5 +1,5 @@
-// Home page, after the input period closed (Dec 2026): the hero's topic tiles (pick one or more, then open /sessions by
-// topic), then "A few to try" (a different mix of upcoming sessions on each visit, skipping the top quarter by RSVPs), "Pick how you like to learn"
+// Home page, after the input period closed (Dec 2026). The hero leads with sessions: "A few to try" (a different mix of
+// upcoming sessions on each visit, skipping the top quarter by RSVPs) and topic links that open /sessions filtered. Then, "Pick how you like to learn"
 // (one card per session type: how many, what you'd walk into, the next two), "Made by New Orleans" (live counts),
 // and "The people leading sessions" (every Guide's photo, in calendar order, then the featured faculty).
 // Idea votes and suggestions closed before kickoff; the ideas stay in D1 and on /sessions/<slug>, just not here.
@@ -8,23 +8,8 @@
   const { $, esc, countFor, TOPICS, fmt, guideLine, byTime, me, wireButtons, kindTag, avatar, FACULTY } = window.AJ;
   const { sessions: S, kinds: KINDS } = window.AJ_DATA;
 
-  // Pick as many topics as you like, then "Show me sessions" opens /sessions with all of them.
-  const picked = new Set();
-  $('#ask').innerHTML =
-    TOPICS.map(([k, v, hint]) => `<button type="button" data-t="${k}" aria-pressed="false">${v}<span>${hint}</span></button>`).join('') +
-    '<div class="ask-foot"><button type="button" class="go" id="ask-go" hidden>Show me sessions</button>' +
-    '<a class="all" href="/sessions">Just show me everything</a></div>';
-  $('#ask').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-t]');
-    if (b) {
-      picked.has(b.dataset.t) ? picked.delete(b.dataset.t) : picked.add(b.dataset.t);
-      b.setAttribute('aria-pressed', picked.has(b.dataset.t));
-      $('#ask-go').hidden = !picked.size;
-    } else if (e.target.closest('#ask-go')) {
-      // Keep the order the tiles are in, so the same picks always make the same link.
-      location.href = '/sessions?topic=' + TOPICS.map(([k]) => k).filter((k) => picked.has(k)).join(',');
-    }
-  });
+  // Topics as plain links under the picks: each opens /sessions filtered to it.
+  $('#topics').innerHTML = TOPICS.map(([k, v]) => `<a href="/sessions?topic=${k}">${v}</a>`).join('<span aria-hidden="true"> · </span>');
 
   const day = (s) => { const d = fmt(s.startsAt); return `${d.w}, ${d.m.charAt(0)}${d.m.slice(1).toLowerCase()} ${d.d}`; };
   const { signupLink, pending, pendingNote, timeOf, away, placeName } = window.AJ;
@@ -69,6 +54,7 @@
     $('#ways').hidden = !cards.length;
     $('#ways-k').textContent = `${scheduled.length} sessions, ${['', 'one way', 'two ways', 'three ways', 'four ways', 'five ways'][cards.length] || `${cards.length} ways`}`;
     $('#more').textContent = scheduled.length > 5 ? `See all ${scheduled.length} on the calendar →` : 'See the full calendar →';
+    $('#all-link').textContent = scheduled.length > 5 ? `See all ${scheduled.length} sessions →` : 'See every session →';
 
     // Live counts only, and never a zero.
     const guides = new Set(scheduled.flatMap((s) => s.guides.map((g) => g.name.toLowerCase())));
@@ -93,7 +79,7 @@
     $('#lead').hidden = !order.length;
   })();
 
-  wireButtons($('main'));
+  wireButtons($('#come'));
   document.addEventListener('aj:change', render);
   render();
 })();
