@@ -655,10 +655,9 @@ a.go.ext{display:inline-block;text-decoration:none;white-space:nowrap}
 .kc-up a span{font:400 13px var(--f-mono);color:var(--ink-soft)}
 .kc-up a:hover{color:var(--purple);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 /* "Made by New Orleans": big numbers on soft purple tiles. */
-.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.stats li{background:var(--purple-soft);border-radius:16px;padding:16px}
-.stats b{display:block;font:800 44px/1 var(--f-display);color:var(--purple)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats li{background:var(--purple-soft);border-radius:16px;padding:14px}
+.stats b{display:block;font:800 clamp(32px,8vw,44px)/1 var(--f-display);color:var(--purple)}
 .stats span{display:block;margin-top:6px;font-size:15px;line-height:1.35}
 /* The faculty as a photo grid: four across on phones, eight on wide screens. */
 .yb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}

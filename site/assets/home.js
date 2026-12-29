@@ -5,7 +5,7 @@
 // Idea votes and suggestions closed before kickoff; the ideas stay in D1 and on /sessions/<slug>, just not here.
 // Session data comes from /assets/sessions.js (window.AJ_DATA).
 (() => {
-  const { $, esc, countFor, TOPICS, fmt, guideLine, byTime, me, wireButtons, kindTag, avatar, FACULTY } = window.AJ;
+  const { $, esc, countFor, TOPICS, fmt, byTime, me, wireButtons, kindTag, avatar, FACULTY } = window.AJ;
   const { sessions: S, kinds: KINDS } = window.AJ_DATA;
 
   // Topics as plain links under the picks: each opens /sessions filtered to it.
@@ -15,10 +15,9 @@
   const { signupLink, pending, pendingNote, timeOf, away, placeName } = window.AJ;
   // A partner event (like Hack Dat) takes sign-ups on its own site, so it gets a link out instead of RSVP.
   const rsvp = (s) => { if (pending(s)) return pendingNote; if (s.signupUrl) return signupLink(s); const on = me.going.has(s.slug); return `<button class="go" type="button" data-act="rsvp" aria-pressed="${on}">${on ? 'Going ✓' : 'RSVP'}</button>`; };
-  const going = (s) => (countFor(s) && !s.signupUrl && !pending(s) ? ` · ${countFor(s)} going` : '');
   const at = (s) => (away(s) ? ` · At ${esc(placeName(s))}` : '');
   const row = (s) => { const d = fmt(s.startsAt); return `<li class="s" data-slug="${s.slug}"><div class="lead"><div class="cal" aria-hidden="true"><div class="m">${d.m}</div><div class="d">${d.d}</div></div></div>
-    <div class="body"><div class="when2">${kindTag(s)}${d.w} · ${timeOf(s)}${going(s)}</div><a class="title" href="/sessions/${s.slug}">${esc(s.title)}</a><p class="meta">${guideLine(s)}${at(s)}</p></div>
+    <div class="body"><div class="when2">${kindTag(s)}${d.w} · ${timeOf(s)}</div><a class="title" href="/sessions/${s.slug}">${esc(s.title)}</a><p class="meta">${s.guides.map((g) => esc(g.name)).join(', ')}${at(s)}</p></div>
     <div class="act">${rsvp(s)}</div></li>`; };
 
   const scheduled = S.filter((s) => s.status === 'scheduled').sort(byTime);
@@ -52,7 +51,6 @@
     const cards = ORDER.map(kindCard).filter(Boolean);
     $('#kinds').innerHTML = cards.join('');
     $('#ways').hidden = !cards.length;
-    $('#ways-k').textContent = `${scheduled.length} sessions, ${['', 'one way', 'two ways', 'three ways', 'four ways', 'five ways'][cards.length] || `${cards.length} ways`}`;
     $('#more').textContent = scheduled.length > 5 ? `See all ${scheduled.length} on the calendar →` : 'See the full calendar →';
     $('#all-link').textContent = scheduled.length > 5 ? `See all ${scheduled.length} sessions →` : 'See every session →';
 
@@ -60,9 +58,9 @@
     const guides = new Set(scheduled.flatMap((s) => s.guides.map((g) => g.name.toLowerCase())));
     const rsvps = scheduled.reduce((n, s) => n + (s.signupUrl || pending(s) ? 0 : countFor(s)), 0);
     const stats = [
-      [guides.size, 'Guides from around New Orleans'],
-      [scheduled.length, 'sessions on the calendar'],
-      [rsvps, 'RSVPs so far'],
+      [guides.size, 'Guides'],
+      [scheduled.length, 'sessions'],
+      [rsvps, 'RSVPs'],
     ].filter(([n]) => n > 0);
     $('#stats').innerHTML = stats.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
   }
