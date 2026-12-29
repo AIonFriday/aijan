@@ -1,10 +1,11 @@
-// The Sessions page (/sessions): a calendar view and a by-topic view of everything scheduled,
-// plus "Vote for what's next" (ideas that aren't scheduled yet) and "suggest one".
+// The Sessions page (/sessions): a calendar view and a by-topic view of everything scheduled.
+// Votes and suggestions closed before kickoff (Dec 2026), so ideas that aren't scheduled no longer show here;
+// they stay in D1 and on their own /sessions/<slug> pages.
 // Session data comes from /assets/sessions.js (window.AJ_DATA). Shared pieces come from cards.js.
 //
-// Links in: /sessions?topic=work (or ?topic=work,curious for several) opens "By topic" with those topics picked. /sessions#vote jumps to the ideas.
+// Links in: /sessions?topic=work (or ?topic=work,curious for several) opens "By topic" with those topics picked.
 (() => {
-  const { $, esc, say, act, me, countFor, wantText, TOPICS, fmt, card, byTime, byWant, wireButtons, away, placeName, timeOf } = window.AJ;
+  const { $, esc, TOPICS, fmt, card, byTime, wireButtons, away, placeName, timeOf } = window.AJ;
   const { levels: LEVELS, sessions: S } = window.AJ_DATA;
 
   // The days sessions can land on (Jan 8–28). Days before FIRST show faded. Parades start Jan 29, so nothing is scheduled then.
@@ -19,7 +20,6 @@
     ? `<a class="ev mg" href="${MG}" target="_blank" rel="noopener"><b>Parades start</b>See the parade schedule <span aria-hidden="true">↗</span></a>` : '');
 
   const scheduled = () => S.filter((s) => s.status === 'scheduled').sort(byTime);
-  const ideas = () => S.filter((s) => s.status === 'proposed').sort(byWant);
 
   // ---------- view switch ----------
   const params = new URLSearchParams(location.search);
@@ -115,7 +115,7 @@
     const evs = days.get(picked) || [];
     $('#day-head').textContent = label(picked, { weekday: 'long', month: 'short', day: 'numeric' }) + (NOTES[picked] ? ` · ${NOTES[picked]}` : '');
     $('#day-list').innerHTML = evs.length ? evs.map(card).join('')
-      : '<li class="empty">Nothing on this day yet. <a href="#vote">Vote for an idea</a> and help fill it.</li>';
+      : '<li class="empty">Nothing on this day. Tap another day to see what’s on.</li>';
   }
 
   $('#month-dots').addEventListener('click', (e) => {
@@ -153,63 +153,22 @@
     document.querySelectorAll('#lvl .chip').forEach((c) => c.setAttribute('aria-pressed', c.dataset.l === level));
     const groups = TOPICS.filter(([k]) => !topics.size || topics.has(k)).map(([k, name]) => {
       const sc = scheduled().filter((s) => s.topics.includes(k) && fitsLevel(s));
-      const id = ideas().filter((s) => s.topics.includes(k) && fitsLevel(s));
-      if (!sc.length && !id.length) return '';
-      const counts = [sc.length && `${sc.length} on the calendar`, id.length && `${id.length} to vote on`].filter(Boolean).join(' · ');
-      return `<div class="group"><div class="ghead"><h3>${name}</h3><span>${counts}</span></div>
-        <ul class="list">${sc.map(card).join('')}${id.map(card).join('')}</ul></div>`;
+      if (!sc.length) return '';
+      return `<div class="group"><div class="ghead"><h3>${name}</h3><span>${sc.length} on the calendar</span></div>
+        <ul class="list">${sc.map(card).join('')}</ul></div>`;
     }).join('');
-    $('#topic-groups').innerHTML = groups || '<p class="empty">Nothing here yet. <a href="#suggest">Suggest one</a> below.</p>';
+    $('#topic-groups').innerHTML = groups || '<p class="empty">Nothing here yet. Try another topic or level.</p>';
   }
-
-  // ---------- vote ----------
-  // "For your group" ideas ("AI for teachers") show as one row of buttons, so the list stays short.
-  // Everything else gets a full card.
-  const isGroup = (s) => s.kind === 'group';
-  const groupName = (s) => {
-    const w = s.title.replace(/^AI for (your )?/i, '');
-    return w.charAt(0).toUpperCase() + w.slice(1);
-  };
-  function pill(s) {
-    const n = countFor(s);
-    const on = me.want.has(s.slug);
-    return `<li data-slug="${s.slug}"><button type="button" class="pill" data-act="want" aria-pressed="${on}"
-      aria-label="${esc(s.title)}${n ? `: ${wantText(n)}` : ''}">${on ? '✓ ' : ''}${esc(groupName(s))}${n ? ` <small>${wantText(n)}</small>` : ''}</button></li>`;
-  }
-  function renderVote() {
-    const list = ideas();
-    const topics = list.filter((s) => !isGroup(s));
-    const groups = list.filter(isGroup);
-    $('#n-vote').textContent = `${list.length} idea${list.length === 1 ? '' : 's'}`;
-    $('#list-vote').innerHTML = topics.length ? topics.map(card).join('') : '<li class="empty">No ideas waiting right now. Suggest one below.</li>';
-    $('#ai-for').hidden = !groups.length;
-    $('#list-for').innerHTML = groups.map(pill).join('');
-  }
-
-  // Suggestions never create a session. Organizers review every idea first.
-  $('#post').addEventListener('click', () => {
-    const text = $('#idea').value.trim();
-    if (!text) { say('Type your idea first.'); $('#idea').focus(); return; }
-    act({ type: 'suggest', text });
-  });
 
   function render() {
     document.querySelectorAll('#views [data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
     $('#view-cal').hidden = view !== 'cal';
     $('#view-topic').hidden = view !== 'topic';
     if (view === 'cal') renderCal(); else renderTopics();
-    renderVote();
   }
 
   wireButtons($('#sessions-main'));
-  document.addEventListener('aj:change', (e) => {
-    render();
-    if (e.detail.tap?.type === 'suggest') {
-      $('#propose-box').innerHTML =
-        '<div class="thanks"><b>Thanks, got it.</b> We review every idea. If it’s a fit, we’ll post it with you as the first one in and email you.</div>';
-      if (e.detail.afterSignIn) $('#propose-box').scrollIntoView({ block: 'center' });
-    }
-  });
+  document.addEventListener('aj:change', render);
 
   render();
 })();
