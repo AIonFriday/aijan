@@ -1,6 +1,6 @@
 /* AI January site styles. Tokens first; light theme only (no dark mode, by design). See docs/design.md. */
-/* Home page order: map hero (with the "what do you want to use AI for?" tiles), "It starts Friday, Jan 8", "What do you want to learn?"
-   (ideas, AI for…, suggest one), "Could you lead one?" (faculty row), FAQ, presented by.
+/* Home page order: map hero (with the "what do you want to use AI for?" tiles), "It starts Friday, Jan 8",
+   "Who’s leading sessions" (faculty row), FAQ, presented by.
    One email sheet and one toast serve every button; a tap from someone new asks for an email, then counts. */
 
 :root{
@@ -62,7 +62,7 @@ h3,h2.as-h3{font-family:var(--f-display);font-weight:700;font-size:21px;margin:0
 .foot-visit p:not(.foot-h){margin:0}
 .foot-base{border-top:1px solid var(--line);margin:32px 0 0;padding-top:18px;font-size:14px}
 .foot-base a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-@media(min-width:600px){.foot-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){.foot-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.foot-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,3fr) minmax(0,1.1fr);gap:40px}}
 
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;position:relative;z-index:3}
@@ -315,16 +315,6 @@ textarea{min-height:76px;resize:vertical}
 .kick .act{grid-column:2;grid-row:1 / span 3}
 .mini-cta{margin:12px 0 0}
 .mini-cta a{font-weight:700;color:var(--purple);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
-.learn{padding-top:44px}
-.learn h2{margin-top:6px}
-.home-for{margin-top:18px}
-.home-for h3{font-size:19px;margin-bottom:2px}
-.home-suggest{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--green-soft)}
-.home-suggest label{display:block;margin-bottom:8px}
-.sug-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sug-row textarea{flex:1 1 16rem;min-height:52px;border-color:var(--green);background:var(--card)}
-.home-suggest .gnote{margin:10px 0 0}
-.home-suggest .gnote a{color:var(--green);font-weight:700}
 .btn-big{display:inline-block;font:700 18px var(--f-body);text-decoration:none;border:0;border-radius:12px;padding:14px 22px;background:var(--purple);color:var(--btn-ink);box-shadow:0 3px 0 var(--ink)}
 .btn-big.green{background:var(--green)}
 .btn-big.gold{background:var(--gold-bright);color:var(--ink)}
@@ -335,26 +325,14 @@ textarea{min-height:76px;resize:vertical}
 .fac-so-far a{font:700 15px var(--f-body);letter-spacing:0;text-transform:none;color:var(--purple)}
 .hl-head h3{font-size:24px}
 .hl-link{font-weight:700;color:var(--purple);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}
-.hl-cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-@media(min-width:700px){.hl-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.hc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.hc.idea{border-color:var(--green)}
-.hc .when2{font-weight:600;color:var(--purple)}
-.hc.idea .when2{color:var(--green)}
-.hc .title{font-size:18px}
-.hc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
-.hl-cards .empty{border:0;grid-column:1/-1}
-.hl-cards .empty a{color:var(--purple);font-weight:700}
 
-/* /sessions: a view switch, then the calendar (or topics) beside "Vote for what's next" on wide screens, stacked on phones */
+/* /sessions: a view switch, then the calendar (or topics) across the full width */
 .wide-col{max-width:72rem;margin:0 auto;padding-block:20px 48px}
 .page-h{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 8px;text-wrap:balance}
 .views{display:inline-flex;gap:2px;padding:3px;border:1.5px solid var(--purple);border-radius:999px;background:var(--card);margin:0 0 18px}
 .views button{border:0;background:none;border-radius:999px;padding:7px 18px;font-weight:700;font-size:16px}
 .views button[aria-pressed="true"]{background:var(--purple);color:var(--btn-ink)}
-.sessions-grid{display:grid;gap:28px;align-items:start}
 .sessions-main{min-width:0}
-@media(min-width:1000px){.sessions-grid{grid-template-columns:minmax(0,1fr) 22rem;gap:36px}}
 
 /* the month: full grid with titles on wide screens; on phones a grid of dates with dots, and the picked day listed below */
 .month{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:6px}
@@ -385,6 +363,12 @@ textarea{min-height:76px;resize:vertical}
 .day-pick .empty a{color:var(--purple);font-weight:700}
 @media(min-width:760px){.month-dots,.day-pick{display:none}}
 @media(max-width:759px){.month-full{display:none}}
+/* With the whole width to itself, the desktop calendar gets roomier days and easier-to-read titles. */
+@media(min-width:1000px){
+  .month-full{gap:10px}
+  .month-full .mday{min-height:124px;padding:8px 9px 10px;gap:6px}
+  .month-full .ev{font-size:14px;padding:6px 8px}
+}
 
 /* by topic */
 .tq{margin:0 0 10px;font-weight:700;font-size:17px}
@@ -396,28 +380,13 @@ textarea{min-height:76px;resize:vertical}
 #topic-groups .group:first-child{margin-top:18px}
 #topic-groups .empty a{color:var(--purple);font-weight:700}
 
-/* vote for what's next */
-.vote{background:var(--card);border:1.5px solid var(--green);border-radius:18px;padding:18px 16px 16px}
-.vote .ghead h2{font:800 24px/1.15 var(--f-display);margin:0}
-.vote .list{border-top:1px solid var(--line)}
-.ai-for{margin-top:18px}
-.ai-for h3{font-size:19px;margin:0 0 4px}
+/* pill buttons (the /guide form) */
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1.5px solid var(--green);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:40px}
 .pill small{font-weight:400;color:var(--ink-soft);margin-left:4px}
 .pill:hover{background:var(--green-soft)}
 .pill[aria-pressed="true"]{background:var(--green);color:var(--btn-ink)}
 .pill[aria-pressed="true"] small{color:var(--green-soft)}
-.suggest{margin-top:18px;display:grid;gap:8px}
-.suggest h3{font-size:19px}
-.suggest p{margin:0;color:var(--ink-soft);font-size:15px}
-.suggest textarea{width:100%;box-sizing:border-box;min-height:70px;border-radius:10px;border:1.5px solid var(--line);padding:11px 12px;font:inherit;font-size:16px;background:var(--paper);resize:vertical}
-.suggest .row{display:flex;margin-top:4px}
-/* In the narrow side column the button sits under the title instead of squeezing it. */
-@media(min-width:1000px){
-  .vote .s.idea{grid-template-columns:1fr}
-  .vote .s.idea .act{grid-row:auto;grid-column:1;justify-self:start;padding-top:6px}
-}
 
 /* the privacy page (/privacy) */
 .privacy{max-width:38rem;padding:28px 0 56px}
@@ -535,7 +504,6 @@ textarea{min-height:76px;resize:vertical}
 #month-full:empty{min-height:598px}
 #day-head:empty{min-height:24px}
 #day-list:empty{min-height:97px}
-#list-vote:empty{min-height:100vh}
 #mine-wait{min-height:222px}
 @media(min-width:700px){#ask:empty{min-height:173px}#next:empty,#close:empty{min-height:192px}#needs:empty{min-height:290px}}
 
@@ -546,7 +514,6 @@ textarea{min-height:76px;resize:vertical}
 .av-purple{background:var(--purple-soft);color:var(--purple)}
 .av-green{background:var(--green-soft);color:var(--green)}
 .av-gold{background:var(--gold-soft);color:var(--gold-ink)}
-.av-open{background:var(--card);color:var(--purple);font-size:38px;font-weight:400;box-shadow:none;border:2px dashed var(--purple)}
 .av.lg{width:96px;height:96px;font-size:32px}
 .av.xl{width:112px;height:112px;font-size:38px}
 @media(min-width:700px){.av.xl{width:140px;height:140px;font-size:46px}}
@@ -561,8 +528,6 @@ textarea{min-height:76px;resize:vertical}
 .fac-i:hover .fac-n{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .fac-n{font-weight:700;font-size:15px;line-height:1.25}
 .fac-r{font-size:13px;line-height:1.3;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fac-open .av{width:84px;height:84px}
-.fac-open .fac-n{color:var(--purple)}
 @media(prefers-reduced-motion:reduce){.fac-i .av{transition:none}}
 .glink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 

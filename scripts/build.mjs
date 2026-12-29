@@ -68,7 +68,7 @@ const header = (current) => headerFor(t, current);
 
 const PAGES = {
   'index.html': { path: '/', title: 'AI January · Free AI sessions in New Orleans', ogTitle: 'You’re invited to learn AI.', description: 'Three weeks of free AI workshops, office hours, and conversations in New Orleans, Jan 8–28, 2027. Beginners welcome.' },
-  'sessions.html': { path: '/sessions', title: 'Sessions · AI January', description: 'Every free AI session in New Orleans this January, on a calendar or by topic. Vote for the ideas you want next.', current: 'sessions' },
+  'sessions.html': { path: '/sessions', title: 'Sessions · AI January', description: 'Every free AI session in New Orleans this January, Jan 8–28, on a calendar or by topic.', current: 'sessions' },
   'guide.html': { path: '/guide', title: 'Guide a session · AI January', description: 'Guide a free AI session in New Orleans this January. No slides, just show what you do and help people try it.', current: 'guide' },
   'faculty.html': { path: '/faculty', title: 'Faculty · AI January', description: 'Meet the New Orleanians leading free AI sessions at AI January: what they’ll teach, where to find them, and what they’re working on.' },
   'where.html': { path: '/where', title: 'Where it is · AI January', description: 'Most AI January sessions are at The Nieux, 2040 St. Charles Ave, in the Eiffel Tower building. Address, parking, streetcar, and the rooms.', current: 'where' },
@@ -111,7 +111,7 @@ writeFileSync(join(dist, 'llms.txt'), `# AI January
 - Every session is free. No AI experience needed.
 - Sessions are 90 minutes, on weekdays, grouped by topic: My job, Home and family, Making things, Just curious.
 - The month starts with AI Friday: the kickoff, Friday Jan 8, 2027, 9 AM.
-- Anyone can suggest a session. Once five people want it and a guide signs up, it goes on the calendar.
+- The calendar was shaped by what people in New Orleans asked to learn.
 - Volunteers who lead sessions are called guides. No slides: they open a laptop, show what they do, and help people try it.
 - All times are New Orleans time (Central).
 - Contact: january@aifri.day
@@ -121,7 +121,7 @@ writeFileSync(join(dist, 'llms.txt'), `# AI January
 ${pageLine('index.html', 'Home')}
 ${pageLine('sessions.html', 'Sessions')}
 ${pageLine('where.html', 'Where it is')}
-${pageLine('guide.html', 'Guide a session')}
+${pageLine('faculty.html', 'Faculty')}
 ${pageLine('how.html', 'How we built AI January with AI')}
 ${pageLine('why.html', 'Why AI January')}
 ${SESSIONS_MARK}
