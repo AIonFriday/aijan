@@ -73,7 +73,7 @@
     const stats = [
       [OFFERED_TO_LEAD, 'people offered to lead a session'],
       [guides.size, 'Guides from around New Orleans'],
-      [scheduled.length, 'free sessions on the calendar'],
+      [scheduled.length, 'sessions on the calendar'],
       [rsvps, 'RSVPs so far'],
     ].filter(([n]) => n > 0);
     $('#stats').innerHTML = stats.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
