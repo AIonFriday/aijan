@@ -1,11 +1,12 @@
-// Home page: the hero's "First up" card (the next session and its RSVP) and topic tiles (pick one or more, then open
-// /sessions by topic), then two parts:
-// "It starts Friday, Jan 8" (the kickoff big, then the next four) and "Who’s leading sessions" (the faculty row).
-// Idea votes and suggestions closed before kickoff (Dec 2026); the ideas stay in D1 and on /sessions/<slug>, just not here.
-// The page ends with "Ready to come?": RSVP to the same next session, or the calendar. Everything else lives on /sessions. Session data comes from /assets/sessions.js (window.AJ_DATA).
+// Home page, after the input period closed (Dec 2026): the hero's topic tiles (pick one or more, then open /sessions by
+// topic), then "What people are coming to" (the upcoming sessions with the most RSVPs), "Pick how you like to learn"
+// (one card per session type: how many, what you'd walk into, the next two), "Made by New Orleans" (a few counts),
+// and "The people leading sessions" (every Guide's photo, in calendar order, then the featured faculty).
+// Idea votes and suggestions closed before kickoff; the ideas stay in D1 and on /sessions/<slug>, just not here.
+// Session data comes from /assets/sessions.js (window.AJ_DATA).
 (() => {
-  const { $, esc, countFor, TOPICS, fmt, guideLine, byTime, me, wireButtons, kindTag } = window.AJ;
-  const { sessions: S } = window.AJ_DATA;
+  const { $, esc, countFor, TOPICS, fmt, guideLine, byTime, me, wireButtons, kindTag, avatar, FACULTY } = window.AJ;
+  const { sessions: S, kinds: KINDS } = window.AJ_DATA;
 
   // Pick as many topics as you like, then "Show me sessions" opens /sessions with all of them.
   const picked = new Set();
@@ -25,51 +26,72 @@
     }
   });
 
-  const day = (s) => { const d = fmt(s.startsAt); return { ...d, label: `${d.w}, ${d.m.charAt(0)}${d.m.slice(1).toLowerCase()} ${d.d}` }; };
+  const day = (s) => { const d = fmt(s.startsAt); return `${d.w}, ${d.m.charAt(0)}${d.m.slice(1).toLowerCase()} ${d.d}`; };
   const { signupLink, pending, pendingNote, timeOf, away, placeName } = window.AJ;
   // A partner event (like Hack Dat) takes sign-ups on its own site, so it gets a link out instead of RSVP.
   const rsvp = (s) => { if (pending(s)) return pendingNote; if (s.signupUrl) return signupLink(s); const on = me.going.has(s.slug); return `<button class="go" type="button" data-act="rsvp" aria-pressed="${on}">${on ? 'Going ✓' : 'RSVP'}</button>`; };
   const going = (s) => (countFor(s) && !s.signupUrl && !pending(s) ? ` · ${countFor(s)} going` : '');
   const at = (s) => (away(s) ? ` · At ${esc(placeName(s))}` : '');
-
-  // The first session, big: right now that's the AI Friday kickoff.
-  const kick = (s) => `<div class="kick" data-slug="${s.slug}"><div class="when2">${kindTag(s)}${day(s).label} · ${timeOf(s)}</div>
-    <a class="title" href="/sessions/${s.slug}">${esc(s.title)}</a><p class="meta">${guideLine(s)}${going(s)}${at(s)}</p><div class="act">${rsvp(s)}</div></div>`;
-  // The next few, as list rows like /sessions.
-  const row = (s) => { const d = day(s); return `<li class="s" data-slug="${s.slug}"><div class="lead"><div class="cal" aria-hidden="true"><div class="m">${d.m}</div><div class="d">${d.d}</div></div></div>
+  const row = (s) => { const d = fmt(s.startsAt); return `<li class="s" data-slug="${s.slug}"><div class="lead"><div class="cal" aria-hidden="true"><div class="m">${d.m}</div><div class="d">${d.d}</div></div></div>
     <div class="body"><div class="when2">${kindTag(s)}${d.w} · ${timeOf(s)}${going(s)}</div><a class="title" href="/sessions/${s.slug}">${esc(s.title)}</a><p class="meta">${guideLine(s)}${at(s)}</p></div>
     <div class="act">${rsvp(s)}</div></li>`; };
 
+  const scheduled = S.filter((s) => s.status === 'scheduled').sort(byTime);
+  const upcoming = () => scheduled.filter((s) => new Date(s.startsAt) >= new Date());
+  // Types in the order we show them; a type with no sessions gets no card.
+  const ORDER = ['hands-on', 'talk', 'office-hours', 'group', 'social'];
+
+  // Counted by hand from aijan-db on Dec 29, 2026, when we stopped asking: people who offered to lead a session with the
+  // Teach form or the "I could guide this" button, leaving out the organizers. Offers that came by email aren't in it.
+  // It won't change now that the asking is over. Everything else on the page is counted live from AJ_DATA.
+  const OFFERED_TO_LEAD = 28;
+
   function render() {
-    const now = new Date().toISOString();
-    const next = S.filter((s) => s.status === 'scheduled' && new Date(s.startsAt).toISOString() >= now).sort(byTime);
-    const all = S.filter((s) => s.status === 'scheduled').length;
-    $('#first').innerHTML = next.length
-      ? kick(next[0]) + (next.length > 1 ? `<ul class="list">${next.slice(1, 5).map(row).join('')}</ul>` : '')
+    // The most RSVPs first, among sessions still to come. Never a zero: a session with no RSVPs yet isn't "popular".
+    const popular = upcoming().filter((s) => countFor(s) > 0 && !s.signupUrl && !pending(s)).sort((a, b) => countFor(b) - countFor(a) || (a.startsAt > b.startsAt ? 1 : -1)).slice(0, 5);
+    $('#popular').innerHTML = popular.length ? `<ul class="list">${popular.map(row).join('')}</ul>`
+      : upcoming().length ? `<ul class="list">${upcoming().slice(0, 5).map(row).join('')}</ul>`
       : '<p class="empty">That’s a wrap for this January. Thanks for coming.</p>';
-    const f = next[0];
-    if (f) {
-      const fu = $('#firstup'); fu.hidden = false; fu.dataset.slug = f.slug;
-      fu.innerHTML = `<span class="fu-l">First up</span><a class="fu-t" href="/sessions/${f.slug}">${esc(f.title)}</a><span class="fu-w">${day(f).label} · ${timeOf(f)}</span>${rsvp(f)}`;
-    }
-    // The closing "Ready to come?" box: RSVP to the same next session, then the calendar.
-    const end = $('#end-row');
-    end.dataset.slug = f ? f.slug : '';
-    end.innerHTML = (f && pending(f) ? '' : f && f.signupUrl ? signupLink(f, 'btn-big') : f ? `<button class="btn-big" type="button" data-act="rsvp" aria-pressed="${me.going.has(f.slug)}">${me.going.has(f.slug) ? 'Going ✓' : `RSVP to ${esc(f.title.replace(/^AI Friday: /, ''))}`}</button>` : '') + '<a class="end-link" href="/sessions">See the calendar →</a>';
-    $('#more').textContent = all > 5 ? `See all ${all} on the calendar →` : 'See the full calendar →';
+
+    const kindCard = (k) => {
+      const all = scheduled.filter((s) => s.kind === k);
+      if (!all.length) return '';
+      const next = all.filter((s) => new Date(s.startsAt) >= new Date()).slice(0, 2);
+      return `<li class="kc kc-${k}"><div class="kc-top"><span class="kind k-${k}">${esc(KINDS[k].name)}</span><span class="kc-n">${all.length} ${all.length === 1 ? 'session' : 'sessions'}</span></div>
+        <p class="kc-p">${esc(KINDS[k].promise)}</p>
+        ${next.length ? `<ul class="kc-up">${next.map((s) => `<li><a href="/sessions/${s.slug}"><span>${day(s)} · ${timeOf(s)}</span>${esc(s.title)}</a></li>`).join('')}</ul>` : ''}</li>`;
+    };
+    const cards = ORDER.map(kindCard).filter(Boolean);
+    $('#kinds').innerHTML = cards.join('');
+    $('#ways').hidden = !cards.length;
+    $('#ways-k').textContent = `${scheduled.length} sessions, ${['', 'one way', 'two ways', 'three ways', 'four ways', 'five ways'][cards.length] || `${cards.length} ways`}`;
+    $('#more').textContent = scheduled.length > 5 ? `See all ${scheduled.length} on the calendar →` : 'See the full calendar →';
+
+    // Only counts we can back up, and never a zero.
+    const guides = new Set(scheduled.flatMap((s) => s.guides.map((g) => g.name.toLowerCase())));
+    const rsvps = scheduled.reduce((n, s) => n + (s.signupUrl || pending(s) ? 0 : countFor(s)), 0);
+    const stats = [
+      [OFFERED_TO_LEAD, 'people offered to lead a session'],
+      [guides.size, 'Guides from around New Orleans'],
+      [scheduled.length, 'free sessions on the calendar'],
+      [rsvps, 'RSVPs so far'],
+    ].filter(([n]) => n > 0);
+    $('#stats').innerHTML = stats.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
   }
 
-  // The faculty row: everyone leading a session. Swipe on phones, wraps on wide screens.
-  (function facultyRow() {
-    const F = window.AJ.FACULTY;
-    const item = (f) => `<li><a class="fac-i" href="/faculty/${f.slug}">${window.AJ.avatar(f)}<span class="fac-n">${esc(f.name)}</span><span class="fac-r">${esc(f.role)}</span></a></li>`;
-    $('#fac').innerHTML = F.map(item).join('');
-    $('#fac-head').hidden = !F.length;
+  // The faculty: every Guide in the order their first session comes up, then the featured faculty with no session of
+  // their own. Photos big, names under them. Window.AJ.FACULTY is already only Guides plus featured (docs/faculty.md).
+  (function faculty() {
+    const byName = new Map(FACULTY.map((f) => [f.name.toLowerCase(), f]));
+    const seen = new Set();
+    const order = [];
+    for (const s of scheduled) for (const g of s.guides) { const f = byName.get(g.name.toLowerCase()); if (f && !seen.has(f.slug)) { seen.add(f.slug); order.push(f); } }
+    for (const f of FACULTY) if (!seen.has(f.slug)) order.push(f);
+    $('#fac').innerHTML = order.map((f) => `<li><a href="/faculty/${f.slug}">${avatar(f)}<span class="fac-n">${esc(f.name)}</span></a></li>`).join('');
+    $('#lead').hidden = !order.length;
   })();
 
   wireButtons($('main'));
-  wireButtons($('#firstup'));
-  wireButtons($('.end-cta'));
   document.addEventListener('aj:change', render);
   render();
 })();

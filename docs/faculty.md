@@ -4,7 +4,7 @@
 
 What visitors see:
 
-- **Home page row** (`site/pages/index.html` `#fac`, drawn by `facultyRow()` in `site/assets/home.js`): under "Who’s leading sessions" near the bottom of the page: everyone's photo and name, with "Meet everyone →" to `/faculty`. Swipe sideways on phones; it wraps on wide screens. (The dashed "You? Lead a session" spot came out in Dec 2026, when we stopped asking for more faculty.)
+- **Home page grid** (`site/pages/index.html` `#fac`, drawn in `site/assets/home.js`): "The people leading sessions", after the session types and the community counts. A photo grid with names (four across on phones, eight on wide screens): every Guide in the order their first session comes up, then the featured faculty with no session of their own, with "Meet the faculty →" to `/faculty`. (Until Dec 2026 it was a sideways-scrolling row with roles and a dashed "You? Lead a session" spot.)
 - **`/faculty`** (`site/pages/faculty.html` + `site/assets/faculty.js`): a card per person, then a card per organization. Each card says what they lead ("Leads 2 sessions", "5 sessions with AI Friday"), and a group's size ("2 people"). Someone with no session yet gets no session line at all. With no faculty it says "We're adding the faculty now."
 - **`/faculty/<slug>`** (`site/templates/faculty.html`, filled by `facultyPage()` in `src/render.js`, served by `src/site.js`): photo, name, role, the groups they're part of, bio, links, their sessions (plus their groups' sessions, marked "With AI Friday"), the people in a group, and "What they're working on". Person or Organization JSON-LD with `memberOf` / `member`.
 - **`/share`** (`site/pages/share.html` + `site/assets/share.js`): the faculty share kit. Pick your name (the same people and groups as `/faculty`) and a session, or "All of AI January". The page draws three share images in the browser on a `<canvas>` (square post, story, wide) with the person's photo, the session's day, time and title, and the site address. Two switches: the background (the hero's city map, the default, with an OpenStreetMap credit; or plain) and, for someone in a group, "Show <group>" to add it after their name. The page also fills in posts to copy (LinkedIn or Facebook, Instagram, a text, a newsletter or Slack). Each faculty page that's on `/faculty` links to it ("Is this you?"). Deep link: `/share?f=<slug>&s=<session slug>`. Kept out of search (noindex).
@@ -27,7 +27,7 @@ Two D1 tables, from `migrations/0006_faculty.sql`. Read with `src/faculty.js`.
 | `links` | JSON `[{ label, url }]`: LinkedIn, Website, Instagram, … |
 | `projects` | JSON `[{ name, about, url?, image? }]`. See the rules below. `image` must start with `https://` or `/assets/`. |
 | `sort` | Lower shows first. |
-| `featured` | 1 shows them in the home row and on `/faculty` even without a session of their own. |
+| `featured` | 1 shows them on the home page and on `/faculty` even without a session of their own. |
 | `visible` | 0 takes them off the site (their page 404s). |
 
 ### faculty_members
@@ -36,7 +36,7 @@ Ties people to groups: `group_slug`, `person_slug`, `title` (their part in the g
 
 ## Rules (Andrew, Nov 11 2026)
 
-- **Who’s on the home row and `/faculty`:** only people and groups **named as a session's guide**, plus anyone with `featured = 1`. Everyone else shows only on their group's page. Example: Whitley leads a session, so she's on the main page. Daniel, Michael and Max Cannon are on Hello Gravel's page only.
+- **Who’s on the home page and `/faculty`:** only people and groups **named as a session's guide**, plus anyone with `featured = 1`. Everyone else shows only on their group's page. Example: Whitley leads a session, so she's on the main page. Daniel, Michael and Max Cannon are on Hello Gravel's page only.
 - **No "spots left"** or any countdown to a faculty goal.
 - **Session counts are honest.** A card counts the person's own sessions. Someone who only leads through a group says "5 sessions with AI Friday", not "Leads 5 sessions".
 - **Projects are things the person is building**, almost never a job title or an employer. Brook's are Sipped and Align, not "COO". Leave `projects` empty rather than pad it.
