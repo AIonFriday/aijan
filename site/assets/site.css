@@ -1,5 +1,5 @@
 /* AI January site styles. Tokens first; light theme only (no dark mode, by design). See docs/design.md. */
-/* Home page order: map hero (with the "what do you want to use AI for?" tiles), "What people are coming to" (most RSVPs),
+/* Home page order: map hero (with the "what do you want to use AI for?" tiles), "A few to try" (a rotating mix),
    "Pick how you like to learn" (one card per session type), "Made by New Orleans" (counts), the faculty photo grid, FAQ, presented by.
    One email sheet and one toast serve every button; a tap from someone new asks for an email, then counts. */
 
@@ -656,7 +656,7 @@ a.go.ext{display:inline-block;text-decoration:none;white-space:nowrap}
 .kc-up a:hover{color:var(--purple);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 /* "Made by New Orleans": big numbers on soft purple tiles. */
 .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .stats li{background:var(--purple-soft);border-radius:16px;padding:16px}
 .stats b{display:block;font:800 44px/1 var(--f-display);color:var(--purple)}
 .stats span{display:block;margin-top:6px;font-size:15px;line-height:1.35}

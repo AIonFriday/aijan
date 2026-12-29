@@ -1,6 +1,6 @@
 // Home page, after the input period closed (Dec 2026): the hero's topic tiles (pick one or more, then open /sessions by
-// topic), then "What people are coming to" (the upcoming sessions with the most RSVPs), "Pick how you like to learn"
-// (one card per session type: how many, what you'd walk into, the next two), "Made by New Orleans" (a few counts),
+// topic), then "A few to try" (a different mix of upcoming sessions on each visit, skipping the top quarter by RSVPs), "Pick how you like to learn"
+// (one card per session type: how many, what you'd walk into, the next two), "Made by New Orleans" (live counts),
 // and "The people leading sessions" (every Guide's photo, in calendar order, then the featured faculty).
 // Idea votes and suggestions closed before kickoff; the ideas stay in D1 and on /sessions/<slug>, just not here.
 // Session data comes from /assets/sessions.js (window.AJ_DATA).
@@ -41,16 +41,19 @@
   // Types in the order we show them; a type with no sessions gets no card.
   const ORDER = ['hands-on', 'talk', 'office-hours', 'group', 'social'];
 
-  // Counted by hand from aijan-db on Dec 29, 2026, when we stopped asking: people who offered to lead a session with the
-  // Teach form or the "I could guide this" button, leaving out the organizers. Offers that came by email aren't in it.
-  // It won't change now that the asking is over. Everything else on the page is counted live from AJ_DATA.
-  const OFFERED_TO_LEAD = 28;
-
+  let picks = null; // the shuffle, kept for the visit so the list doesn't jump when someone taps RSVP
   function render() {
-    // The most RSVPs first, among sessions still to come. Never a zero: a session with no RSVPs yet isn't "popular".
-    const popular = upcoming().filter((s) => countFor(s) > 0 && !s.signupUrl && !pending(s)).sort((a, b) => countFor(b) - countFor(a) || (a.startsAt > b.startsAt ? 1 : -1)).slice(0, 5);
-    $('#popular').innerHTML = popular.length ? `<ul class="list">${popular.map(row).join('')}</ul>`
-      : upcoming().length ? `<ul class="list">${upcoming().slice(0, 5).map(row).join('')}</ul>`
+    // A few to try: a different mix on each visit. The sessions already in the top quarter by RSVPs are doing fine, so they
+    // sit this out and the rest get a turn. One of each type first, then fill up to five, shown in date order.
+    const open = upcoming().filter((s) => !s.signupUrl && !pending(s));
+    const top = new Set([...open].sort((a, b) => countFor(b) - countFor(a)).slice(0, Math.ceil(open.length / 4)).map((s) => s.slug));
+    const pool = open.filter((s) => !top.has(s.slug));
+    const shuffled = (picks || (picks = pool.map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map(([, s]) => s)));
+    const mix = [];
+    for (const s of shuffled) if (mix.length < 5 && !mix.some((m) => m.kind === s.kind)) mix.push(s);
+    for (const s of shuffled) if (mix.length < 5 && !mix.includes(s)) mix.push(s);
+    const show = (mix.length ? mix : open.slice(0, 5)).sort(byTime);
+    $('#popular').innerHTML = show.length ? `<ul class="list">${show.map(row).join('')}</ul>`
       : '<p class="empty">That’s a wrap for this January. Thanks for coming.</p>';
 
     const kindCard = (k) => {
@@ -67,11 +70,10 @@
     $('#ways-k').textContent = `${scheduled.length} sessions, ${['', 'one way', 'two ways', 'three ways', 'four ways', 'five ways'][cards.length] || `${cards.length} ways`}`;
     $('#more').textContent = scheduled.length > 5 ? `See all ${scheduled.length} on the calendar →` : 'See the full calendar →';
 
-    // Only counts we can back up, and never a zero.
+    // Live counts only, and never a zero.
     const guides = new Set(scheduled.flatMap((s) => s.guides.map((g) => g.name.toLowerCase())));
     const rsvps = scheduled.reduce((n, s) => n + (s.signupUrl || pending(s) ? 0 : countFor(s)), 0);
     const stats = [
-      [OFFERED_TO_LEAD, 'people offered to lead a session'],
       [guides.size, 'Guides from around New Orleans'],
       [scheduled.length, 'sessions on the calendar'],
       [rsvps, 'RSVPs so far'],
