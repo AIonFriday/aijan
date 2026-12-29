@@ -1,6 +1,6 @@
 <!-- Home page. Built into dist/index.html by scripts/build.mjs. {{...}} values are filled in by the build. -->
 {{head}}
-<div class="hero">
+<div class="hero hero-picks">
   <header class="bar wrap">
     <a class="mark" href="/" aria-label="AI January home"><picture><source media="(min-width:720px)" srcset="/assets/brand/ai-january-master-mark-purple.svg"><img class="mark-crown" src="/assets/brand/ai-january-compact-mark-purple.svg" alt="" width="60" height="28"></picture><span class="mark-name">AI January</span></a>
     <nav class="nav" aria-label="Pages"><a href="/sessions">Learn</a><a href="/me" id="acct" hidden><span class="long">My sessions</span><span class="short">Mine</span></a></nav>
@@ -13,32 +13,35 @@
   <section class="words wrap" id="top" aria-labelledby="hl">
     <p class="dateline">Jan 8–28, 2027<span class="dot" aria-hidden="true"></span>New Orleans</p>
     <h1 id="hl">You’re invited to learn AI.</h1>
-    <p class="sub">Three weeks of free workshops, office hours, and conversations. Beginners welcome.</p>
-    <div class="first-up" id="firstup" data-slug="" hidden></div>
-    <div class="ask" role="group" aria-labelledby="askq">
-      <p id="askq">What do you want to use AI for?</p>
-      <div class="ask-opts" id="ask"></div>
+    <p class="sub">Three weeks of free sessions. Beginners welcome.</p>
+    <div class="picks" id="come" role="region" aria-labelledby="ch">
+      <h2 class="picks-h" id="ch">A few to try</h2>
+      <div id="popular"></div>
+      <p class="picks-more"><a href="/sessions" id="all-link">See every session →</a></p>
     </div>
+    <p class="browse">By topic: <span id="topics"></span></p>
   </section>
 </div>
 
-<main><div class="wrap"><div class="col">
- <section class="sessions highlights" id="come" aria-labelledby="ch">
-  <span class="kicker">On the calendar</span>
-  <div class="hl-head"><h2 class="as-h3 big3" id="ch">It starts Friday, Jan 8</h2></div>
-  <p class="gnote">The first sessions are set. Most are at The Nieux on St. Charles. RSVP and we’ll email you before it starts.</p>
-  <div id="first"></div>
+<main>
+<div class="wide">
+ <section class="ways" id="ways" aria-labelledby="wh">
+  <h2 id="wh">Pick how you like to learn</h2>
+  <ul class="kcards" id="kinds"></ul>
   <p class="mini-cta"><a href="/sessions" id="more">See the full calendar →</a></p>
  </section>
 
- <section class="sessions lead-one" id="lead" aria-labelledby="lh">
-  <span class="kicker" style="color:var(--gold-ink)">Faculty</span>
-  <h2 class="as-h3 big3" id="lh">Who’s leading sessions</h2>
-  <p class="gnote">New Orleanians who use AI every day. No slides: they open a laptop, show what they do, and help you try it.</p>
-  <p class="fac-so-far" id="fac-head">On the faculty <a href="/faculty">Meet everyone →</a></p>
+ <section class="made" id="made" aria-labelledby="mh">
+  <h2 id="mh">The AI conference the community built</h2>
+  <ul class="stats" id="stats"></ul>
  </section>
-</div></div>
-<div class="fac-strip"><ul class="fac-row" id="fac"></ul></div>
+
+ <section class="book" id="lead" aria-labelledby="lh">
+  <h2 id="lh">The people leading sessions</h2>
+  <ul class="yb" id="fac"></ul>
+  <p class="mini-cta" id="fac-head"><a href="/faculty">Meet the faculty →</a></p>
+ </section>
+</div>
 <div class="wrap"><div class="col">
  <section class="faq" id="faq" aria-labelledby="fh">
   <span class="kicker">Questions</span>
@@ -48,8 +51,7 @@
 
  <section class="end-cta" aria-labelledby="eh">
   <h2 class="as-h3" id="eh">Ready to come?</h2>
-  <p class="gnote">It’s free. RSVP to what’s next, or find something on the calendar.</p>
-  <div class="cta-row" id="end-row"><a class="end-link" href="/sessions">See the calendar →</a></div>
+  <div class="cta-row"><a class="btn-big" href="/sessions">See all the sessions</a><a class="end-link" href="/faculty">Meet the faculty →</a></div>
  </section>
 
  <section class="by" aria-label="Presented by">
